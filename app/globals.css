@@ -6,6 +6,38 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ============================================
+   🎨 BRAND TOKENS — Modifier ici pour changer
+   le branding complet du site
+   ============================================ */
+:root {
+  /* — Couleurs principales — */
+  --brand-primary: oklch(0.78 0.18 85);      /* Or/Ambre → CTA, accents */
+  --brand-primary-hover: oklch(0.72 0.18 85);
+  --brand-primary-fg: oklch(0.1 0 0);        /* Texte sur fond primary */
+
+  --brand-secondary: oklch(0.18 0.01 250);   /* Fond sombre (navbar, sections) */
+  --brand-surface: oklch(0.12 0.01 250);     /* Fond principal de page */
+  --brand-surface-alt: oklch(0.22 0.01 250); /* Cards, sections alternées */
+
+  /* — Typographie — */
+  --brand-text: oklch(0.96 0 0);             /* Texte principal */
+  --brand-text-muted: oklch(0.65 0 0);       /* Texte secondaire */
+  --brand-text-accent: var(--brand-primary); /* Titres mis en valeur */
+
+  /* — Bordures & effets — */
+  --brand-border: oklch(1 0 0 / 10%);
+  --brand-shadow-primary: oklch(0.78 0.18 85 / 30%); /* Glow sur boutons */
+
+  /* — Typographies — */
+  --brand-font-heading: var(--font-playfair), "Georgia", serif;
+  --brand-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* — Rayon des bordures — */
+  --brand-radius-btn: 9999px;   /* Boutons → pill par défaut */
+  --brand-radius-card: 1rem;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -53,8 +85,8 @@ html {
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: var(--brand-surface);
+  --foreground: var(--brand-text);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -68,7 +100,7 @@ html {
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --border: var(--brand-border);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
@@ -94,12 +126,12 @@ html {
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-fg);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted-foreground: var(--brand-text-muted);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -130,6 +162,29 @@ html {
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .btn-primary {
+    background-color: var(--brand-primary);
+    color: var(--brand-primary-fg);
+    border-radius: var(--brand-radius-btn);
+    box-shadow: 0 4px 24px var(--brand-shadow-primary);
+  }
+  .btn-primary:hover {
+    background-color: var(--brand-primary-hover);
+  }
+
+  .heading {
+    font-family: var(--brand-font-heading);
+    color: var(--brand-text-accent);
+  }
+
+  .surface-card {
+    background-color: var(--brand-surface-alt);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--brand-radius-card);
   }
 }
 

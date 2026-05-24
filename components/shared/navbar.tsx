@@ -36,16 +36,17 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         scrolled
-          ? "bg-black/75 backdrop-blur-md border-b border-white/10 py-3"
+          ? "bg-[var(--brand-secondary)]/75 backdrop-blur-md border-b border-[var(--brand-border)] py-3"
           : "bg-transparent py-5",
       )}
       role="banner"
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between gap-6">
+
         {/* Logo / Name */}
         <Link
           href="/#hero"
-          className="font-playfair text-white text-xl md:text-2xl tracking-wide hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-sm"
+          className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-xl md:text-2xl tracking-wide hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-sm"
           aria-label={`${restaurant.meta.name} — Retour à l'accueil`}
         >
           {restaurant.meta.name}
@@ -60,7 +61,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-white/80 hover:text-white text-sm font-medium tracking-wider uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:rounded-sm"
+              className="text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] text-sm font-medium tracking-wider uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:rounded-sm"
               onClick={(e) => {
                 e.preventDefault();
                 document
@@ -75,7 +76,7 @@ export default function Navbar() {
           {/* CTA */}
           <a
             href={`tel:${restaurant.contact.phone}`}
-            className="inline-flex items-center gap-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-black text-sm font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-[var(--color-primary)]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="inline-flex items-center gap-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-primary-fg)] text-sm font-semibold tracking-wider uppercase px-5 py-2.5 rounded-[var(--brand-radius-btn)] transition-all duration-200 hover:shadow-[0_4px_24px_var(--brand-shadow-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-secondary)]"
             aria-label={`Appeler le restaurant: ${restaurant.contact.phone}`}
           >
             <Phone size={14} strokeWidth={2.5} aria-hidden="true" />
@@ -87,7 +88,7 @@ export default function Navbar() {
         <div className="flex md:hidden items-center gap-3">
           <a
             href={`tel:${restaurant.contact.phone}`}
-            className="inline-flex items-center gap-1.5 bg-[var(--color-primary)] text-black text-xs font-semibold tracking-wider uppercase px-4 py-2 rounded-full"
+            className="inline-flex items-center gap-1.5 bg-[var(--brand-primary)] text-[var(--brand-primary-fg)] text-xs font-semibold tracking-wider uppercase px-4 py-2 rounded-[var(--brand-radius-btn)]"
             aria-label="Appeler le restaurant"
           >
             <Phone size={12} strokeWidth={2.5} aria-hidden="true" />

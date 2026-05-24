@@ -9,13 +9,8 @@ import { restaurant } from "@/lib/data";
 // --- Helpers ---
 
 const DAY_KEYS = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
+  "sunday", "monday", "tuesday", "wednesday",
+  "thursday", "friday", "saturday",
 ] as const;
 
 type DayKey = (typeof DAY_KEYS)[number];
@@ -28,7 +23,6 @@ function getTodayHours(): string {
 }
 
 function getCityFromAddress(address: string): string {
-  // e.g. "12 Rue de la République, Nouméa, Nouvelle-Calédonie" → "Nouméa"
   const parts = address.split(",");
   return parts[1]?.trim() ?? parts[0]?.trim() ?? address;
 }
@@ -95,12 +89,12 @@ export default function Hero() {
       {/* Gradient overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"
+        className="absolute inset-0 bg-gradient-to-b from-[var(--brand-secondary)]/60 via-[var(--brand-secondary)]/40 to-[var(--brand-secondary)]/80"
       />
       {/* Subtle vignette */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.6)_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,color-mix(in_oklch,var(--brand-secondary)_60%,transparent)_100%)]"
       />
 
       {/* Content */}
@@ -125,7 +119,7 @@ export default function Hero() {
               transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
             },
           }}
-          className="w-16 h-px bg-[var(--color-primary)] mb-7"
+          className="w-16 h-px bg-[var(--brand-primary)] mb-7"
           aria-hidden="true"
         />
 
@@ -139,7 +133,7 @@ export default function Hero() {
               transition: { duration: 1, ease: [0.22, 1, 0.36, 1] },
             },
           }}
-          className="font-playfair text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-none mb-5"
+          className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-none mb-5"
         >
           {restaurant.meta.name}
         </motion.h1>
@@ -154,11 +148,12 @@ export default function Hero() {
               transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
             },
           }}
-          className="text-white/70 text-base sm:text-lg md:text-xl font-light tracking-widest uppercase max-w-lg mb-9"
+          className="text-[var(--brand-text-muted)] text-base sm:text-lg md:text-xl font-light tracking-widest uppercase max-w-lg mb-9"
         >
           {restaurant.meta.tagline}
         </motion.p>
 
+        {/* Badges */}
         <motion.div
           variants={{
             hidden: { opacity: 0, y: 16 },
@@ -177,11 +172,11 @@ export default function Hero() {
               key={badge.label}
               role="listitem"
               aria-label={badge.ariaLabel}
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 text-xs sm:text-sm font-medium tracking-wide px-4 py-2 rounded-full"
+              className="inline-flex items-center gap-2 bg-[var(--brand-text)]/10 backdrop-blur-sm border border-[var(--brand-text)]/20 text-[var(--brand-text)]/90 text-xs sm:text-sm font-medium tracking-wide px-4 py-2 rounded-[var(--brand-radius-btn)]"
             >
               <badge.icon
                 size={13}
-                className="text-[var(--color-primary)] shrink-0"
+                className="text-[var(--brand-primary)] shrink-0"
                 aria-hidden="true"
               />
               {badge.label}
@@ -210,7 +205,7 @@ export default function Hero() {
                 .querySelector("#reservation")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="inline-flex items-center justify-center gap-2 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-black font-semibold tracking-wider uppercase text-sm px-8 py-3.5 rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-[var(--color-primary)]/30 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black min-w-[200px]"
+            className="inline-flex items-center justify-center gap-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-primary-fg)] font-semibold tracking-wider uppercase text-sm px-8 py-3.5 rounded-[var(--brand-radius-btn)] transition-all duration-300 hover:shadow-[0_8px_32px_var(--brand-shadow-primary)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-secondary)] min-w-[200px]"
           >
             Réserver une table
           </a>
@@ -224,7 +219,7 @@ export default function Hero() {
                 .querySelector("#menu")
                 ?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/10 text-white border border-white/40 hover:border-white/70 font-semibold tracking-wider uppercase text-sm px-8 py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black min-w-[200px]"
+            className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[var(--brand-text)]/10 text-[var(--brand-text)] border border-[var(--brand-text)]/40 hover:border-[var(--brand-text)]/70 font-semibold tracking-wider uppercase text-sm px-8 py-3.5 rounded-[var(--brand-radius-btn)] transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-text)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-secondary)] min-w-[200px]"
           >
             Voir le menu
           </a>
@@ -239,13 +234,13 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="text-white/30 text-xs tracking-widest uppercase">
+        <span className="text-[var(--brand-text-muted)] text-xs tracking-widest uppercase">
           Défiler
         </span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-px h-10 bg-gradient-to-b from-[var(--color-primary)]/60 to-transparent"
+          className="w-px h-10 bg-gradient-to-b from-[var(--brand-primary)]/60 to-transparent"
         />
       </motion.div>
     </section>

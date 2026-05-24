@@ -18,7 +18,6 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
-  // Empêche le scroll du body quand le menu est ouvert
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -42,16 +41,17 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          // ✅ fixed inset-0 sans parent positionné → couvre tout le viewport
-          className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col justify-center items-center gap-2"
+          className="fixed inset-0 z-40 bg-[var(--brand-secondary)]/95 backdrop-blur-xl flex flex-col justify-center items-center gap-2"
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navigation mobile"
         >
-          <p className="font-playfair text-[var(--color-primary)] text-2xl mb-10 tracking-widest">
+          {/* Restaurant name */}
+          <p className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-primary)] text-2xl mb-10 tracking-widest">
             {restaurant.meta.name}
           </p>
 
+          {/* Nav links */}
           <nav className="flex flex-col items-center gap-6">
             {links.map((link, i) => (
               <motion.button
@@ -64,25 +64,27 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onClick={() => handleLinkClick(link.href)}
-                className="font-playfair text-white text-4xl hover:text-[var(--color-primary)] transition-colors duration-200 focus-visible:outline-none focus-visible:text-[var(--color-primary)]"
+                className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-4xl hover:text-[var(--brand-primary)] transition-colors duration-200 focus-visible:outline-none focus-visible:text-[var(--brand-primary)]"
               >
                 {link.label}
               </motion.button>
             ))}
           </nav>
 
+          {/* Divider */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="w-12 h-px bg-[var(--color-primary)]/50 my-8"
+            className="w-12 h-px bg-[var(--brand-primary)]/50 my-8"
           />
 
+          {/* Address */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.45 }}
-            className="text-white/40 text-sm tracking-widest uppercase"
+            className="text-[var(--brand-text-muted)] text-sm tracking-widest uppercase"
           >
             {restaurant.contact.address.split(",")[1]?.trim() ?? ""}
           </motion.p>
@@ -93,12 +95,12 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
 
   return (
     <>
+      {/* Hamburger / Close button */}
       <button
         onClick={() => onOpenChange(!open)}
         aria-expanded={open}
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-        // ✅ z-50 pour rester au-dessus de l'overlay (z-40)
-        className="relative z-50 p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-md"
+        className="relative z-50 p-2 text-[var(--brand-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] rounded-[var(--brand-radius-card)]"
       >
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
@@ -125,7 +127,6 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
         </AnimatePresence>
       </button>
 
-      {/* ✅ Portal → rendu direct dans <body>, hors du <header> */}
       {typeof window !== "undefined" && createPortal(overlay, document.body)}
     </>
   );

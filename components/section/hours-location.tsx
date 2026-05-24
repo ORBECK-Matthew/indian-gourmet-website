@@ -99,7 +99,7 @@ function HoursTable() {
 
   return (
     <div
-      className="flex flex-col divide-y divide-white/[0.06]"
+      className="flex flex-col divide-y divide-[var(--brand-border)]"
       role="list"
       aria-label="Horaires d'ouverture"
     >
@@ -109,35 +109,30 @@ function HoursTable() {
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{
-            duration: 0.5,
-            delay: i * 0.06,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+          transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
           role="listitem"
-          className={`flex items-center justify-between py-3.5 px-4 -mx-4 rounded-sm transition-colors duration-200 ${
-            isToday ? "bg-[var(--color-primary)]/10" : "hover:bg-white/[0.025]"
+          className={`flex items-center justify-between py-3.5 px-4 -mx-4 rounded-[var(--brand-radius-card)] transition-colors duration-200 ${
+            isToday
+              ? "bg-[var(--brand-primary)]/10"
+              : "hover:bg-[var(--brand-text)]/[0.025]"
           }`}
           aria-current={isToday ? "date" : undefined}
         >
           <div className="flex items-center gap-3">
             {/* Today indicator dot */}
             {isToday && (
-              <span
-                className="relative flex h-1.5 w-1.5 shrink-0"
-                aria-hidden="true"
-              >
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-primary)] opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--color-primary)]" />
+              <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--brand-primary)] opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--brand-primary)]" />
               </span>
             )}
             <span
               className={`text-sm font-medium ${
                 isToday
-                  ? "text-[var(--color-primary)]"
+                  ? "text-[var(--brand-primary)]"
                   : hours
-                    ? "text-white/70"
-                    : "text-white/25"
+                    ? "text-[var(--brand-text)]/70"
+                    : "text-[var(--brand-text-muted)]"
               }`}
             >
               {label}
@@ -146,10 +141,10 @@ function HoursTable() {
           <span
             className={`text-sm tabular-nums ${
               isToday
-                ? "text-[var(--color-primary)] font-semibold"
+                ? "text-[var(--brand-primary)] font-semibold"
                 : hours
-                  ? "text-white/55"
-                  : "text-white/20 italic text-xs"
+                  ? "text-[var(--brand-text)]/55"
+                  : "text-[var(--brand-text-muted)] italic text-xs"
             }`}
           >
             {hours ? `${hours.open} – ${hours.close}` : "Fermé"}
@@ -164,15 +159,12 @@ function HoursTable() {
 
 function LocationCard() {
   const { location, contact } = restaurant;
-  const coords = formatCoords(
-    location.coordinates.lat,
-    location.coordinates.lng,
-  );
+  const coords = formatCoords(location.coordinates.lat, location.coordinates.lng);
 
   return (
     <div className="relative flex flex-col h-full min-h-[480px]">
-      {/* Map placeholder — styled atmospheric dark panel */}
-      <div className="relative flex-1 rounded-sm overflow-hidden bg-[#111] border border-white/8 min-h-[280px]">
+      {/* Map placeholder */}
+      <div className="relative flex-1 rounded-[var(--brand-radius-card)] overflow-hidden bg-[var(--brand-surface)] border border-[var(--brand-border)] min-h-[280px]">
         {/* Simulated map grid lines */}
         <svg
           aria-hidden="true"
@@ -180,33 +172,18 @@ function LocationCard() {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <pattern
-              id="grid"
-              width="40"
-              height="40"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 40 0 L 0 0 0 40"
-                fill="none"
-                stroke="white"
-                strokeWidth="0.5"
-              />
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
 
         {/* Radial glow at pin location */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center"
-        >
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
           <div
             className="w-64 h-64 rounded-full opacity-20"
-            style={{
-              background: `radial-gradient(circle, var(--color-primary), transparent 70%)`,
-            }}
+            style={{ background: `radial-gradient(circle, var(--brand-primary), transparent 70%)` }}
           />
         </div>
 
@@ -215,35 +192,32 @@ function LocationCard() {
           <div
             key={size}
             aria-hidden="true"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--color-primary)]/20"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--brand-primary)]/20"
             style={{ width: size, height: size }}
           />
         ))}
 
         {/* Pin */}
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full"
-          aria-hidden="true"
-        >
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full" aria-hidden="true">
           <div className="relative flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] flex items-center justify-center shadow-lg shadow-[var(--color-primary)]/40">
-              <MapPin size={16} className="text-black" strokeWidth={2.5} />
+            <div className="w-10 h-10 rounded-full bg-[var(--brand-primary)] flex items-center justify-center shadow-lg shadow-[var(--brand-shadow-primary)]">
+              <MapPin size={16} className="text-[var(--brand-primary-fg)]" strokeWidth={2.5} />
             </div>
-            <div className="w-0.5 h-4 bg-[var(--color-primary)]/60" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]/40" />
+            <div className="w-0.5 h-4 bg-[var(--brand-primary)]/60" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[var(--brand-primary)]/40" />
           </div>
         </div>
 
         {/* Coordinates badge — top left */}
-        <div className="absolute top-4 left-4 bg-black/70 backdrop-blur-sm border border-white/10 rounded-sm px-3 py-1.5">
-          <p className="font-mono text-[10px] text-white/50 tracking-wider">
+        <div className="absolute top-4 left-4 bg-[var(--brand-secondary)]/70 backdrop-blur-sm border border-[var(--brand-border)] rounded-[var(--brand-radius-card)] px-3 py-1.5">
+          <p className="font-mono text-[10px] text-[var(--brand-text-muted)] tracking-wider">
             {coords}
           </p>
         </div>
 
         {/* Neighborhood badge — top right */}
-        <div className="absolute top-4 right-4 bg-[var(--color-primary)]/15 border border-[var(--color-primary)]/30 rounded-full px-3 py-1">
-          <p className="text-[10px] text-[var(--color-primary)] font-semibold tracking-widest uppercase">
+        <div className="absolute top-4 right-4 bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/30 rounded-[var(--brand-radius-btn)] px-3 py-1">
+          <p className="text-[10px] text-[var(--brand-primary)] font-semibold tracking-widest uppercase">
             {location.neighborhood}
           </p>
         </div>
@@ -252,12 +226,12 @@ function LocationCard() {
       {/* Info panel below map */}
       <div className="mt-5 flex flex-col gap-4">
         <div>
-          <p className="font-playfair text-white text-xl font-medium leading-snug">
+          <p className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-xl font-medium leading-snug">
             {contact.address}
           </p>
         </div>
 
-        <div className="flex items-start gap-2 text-white/40">
+        <div className="flex items-start gap-2 text-[var(--brand-text-muted)]">
           <Car size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
           <p className="text-xs leading-relaxed">{location.parkingNote}</p>
         </div>
@@ -266,7 +240,7 @@ function LocationCard() {
           href={location.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 w-fit bg-white/5 hover:bg-[var(--color-primary)]/15 border border-white/10 hover:border-[var(--color-primary)]/40 text-white hover:text-[var(--color-primary)] text-sm font-medium tracking-wide px-5 py-2.5 rounded-full transition-all duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] group"
+          className="inline-flex items-center gap-2.5 w-fit bg-[var(--brand-text)]/5 hover:bg-[var(--brand-primary)]/15 border border-[var(--brand-border)] hover:border-[var(--brand-primary)]/40 text-[var(--brand-text)] hover:text-[var(--brand-primary)] text-sm font-medium tracking-wide px-5 py-2.5 rounded-[var(--brand-radius-btn)] transition-all duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] group"
           aria-label="Ouvrir l'itinéraire dans Google Maps"
         >
           <Navigation
@@ -294,7 +268,7 @@ export default function HoursLocationSection() {
     <section
       id="contact"
       aria-labelledby="hours-location-heading"
-      className="relative bg-[#060606] overflow-hidden py-28 md:py-40"
+      className="relative bg-[var(--brand-surface)] overflow-hidden py-28 md:py-40"
     >
       {/* Subtle noise texture */}
       <div
@@ -310,10 +284,9 @@ export default function HoursLocationSection() {
       {/* City watermark */}
       <span
         aria-hidden="true"
-        className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-playfair font-bold whitespace-nowrap"
+        className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-[family-name:var(--brand-font-heading)] font-bold whitespace-nowrap text-[var(--brand-text)]"
         style={{
           fontSize: "clamp(80px, 16vw, 200px)",
-          color: "white",
           opacity: 0.018,
           letterSpacing: "0.15em",
         }}
@@ -326,11 +299,8 @@ export default function HoursLocationSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
           <div>
             <Reveal className="flex items-center gap-4 mb-6">
-              <div
-                className="w-8 h-px bg-[var(--color-primary)]"
-                aria-hidden="true"
-              />
-              <span className="text-[var(--color-primary)] text-xs font-semibold tracking-[0.3em] uppercase">
+              <div className="w-8 h-px bg-[var(--brand-primary)]" aria-hidden="true" />
+              <span className="text-[var(--brand-primary)] text-xs font-semibold tracking-[0.3em] uppercase">
                 Horaires & Accès
               </span>
             </Reveal>
@@ -338,31 +308,27 @@ export default function HoursLocationSection() {
             <Reveal delay={0.07}>
               <h2
                 id="hours-location-heading"
-                className="font-playfair text-white text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] tracking-tight"
+                className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] tracking-tight"
               >
                 Nous trouver,{" "}
-                <em className="not-italic text-[var(--color-primary)]">
+                <em className="not-italic text-[var(--brand-primary)]">
                   nous rejoindre.
                 </em>
               </h2>
             </Reveal>
           </div>
 
-          {/* Live open/closed status */}
+          {/* Live open/closed status — conservé tel quel, sémantique métier */}
           <Reveal delay={0.12} className="shrink-0">
             <div
-              className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border text-sm font-medium ${
+              className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[var(--brand-radius-btn)] border text-sm font-medium ${
                 open
                   ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
                   : "border-red-500/25 bg-red-500/8 text-red-400/80"
               }`}
               role="status"
               aria-live="polite"
-              aria-label={
-                open
-                  ? "Restaurant actuellement ouvert"
-                  : "Restaurant actuellement fermé"
-              }
+              aria-label={open ? "Restaurant actuellement ouvert" : "Restaurant actuellement fermé"}
             >
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span
@@ -383,42 +349,36 @@ export default function HoursLocationSection() {
 
         {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+
           {/* Left — Hours */}
           <Reveal direction="left" delay={0.05}>
             <div>
               <div className="flex items-center gap-2 mb-6">
-                <Clock
-                  size={13}
-                  className="text-[var(--color-primary)]"
-                  aria-hidden="true"
-                />
-                <span className="text-[var(--color-primary)] text-[10px] font-semibold tracking-[0.3em] uppercase">
+                <Clock size={13} className="text-[var(--brand-primary)]" aria-hidden="true" />
+                <span className="text-[var(--brand-primary)] text-[10px] font-semibold tracking-[0.3em] uppercase">
                   Heures d&apos;ouverture
                 </span>
               </div>
               <HoursTable />
 
               {/* Separator + note */}
-              <div className="mt-8 pt-6 border-t border-white/8">
-                <p className="text-white/30 text-xs leading-relaxed">
-                  Les horaires peuvent varier lors des jours fériés et
-                  événements spéciaux. Nous vous recommandons de réserver à
-                  l&apos;avance.
+              <div className="mt-8 pt-6 border-t border-[var(--brand-border)]">
+                <p className="text-[var(--brand-text-muted)] text-xs leading-relaxed">
+                  Les horaires peuvent varier lors des jours fériés et événements
+                  spéciaux. Nous vous recommandons de réserver à l&apos;avance.
                 </p>
                 <a
                   href="#reservation"
                   onClick={(e) => {
                     e.preventDefault();
-                    document
-                      .querySelector("#reservation")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                    document.querySelector("#reservation")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="inline-flex items-center gap-3 mt-5 text-[var(--color-primary)] text-sm font-semibold tracking-[0.2em] uppercase group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded-sm"
+                  className="inline-flex items-center gap-3 mt-5 text-[var(--brand-primary)] text-sm font-semibold tracking-[0.2em] uppercase group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] rounded-[var(--brand-radius-card)]"
                 >
                   Réserver une table
                   <span
                     aria-hidden="true"
-                    className="block w-8 h-px bg-[var(--color-primary)] transition-all duration-300 group-hover:w-14"
+                    className="block w-8 h-px bg-[var(--brand-primary)] transition-all duration-300 group-hover:w-14"
                   />
                 </a>
               </div>

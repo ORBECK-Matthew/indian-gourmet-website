@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "name": "Le Beaumont",
+    "tagline": "Une expérience gastronomique sans pareille",
+    "description": "Restaurant gastronomique au cœur de Nouméa",
+    "locale": "fr-NC",
+    "primaryColor": "#C9A96E",
+    "accentColor": "#1A1A1A"
+  },
+  "contact": {
+    "phone": "+687261234",
+    "address": "12 Rue de la République, Nouméa, Nouvelle-Calédonie"
+  },
+  "hours": {
+    "monday": null,
+    "tuesday": { "open": "12:00", "close": "14:30" },
+    "wednesday": { "open": "12:00", "close": "14:30" },
+    "thursday": { "open": "12:00", "close": "14:30" },
+    "friday": { "open": "12:00", "close": "14:30" },
+    "saturday": { "open": "19:00", "close": "22:30" },
+    "sunday": { "open": "12:00", "close": "15:00" }
+  },
+  "social": {
+    "instagram": "https://instagram.com/lebeaumont",
+    "facebook": "https://facebook.com/lebeaumont"
+  },
+  "about": {
+    "story": "Né d'une passion pour la gastronomie française et d'un amour profond pour la Nouvelle-Calédonie, Le Beaumont est un lieu où chaque assiette raconte une histoire. Depuis 2015, notre chef puise dans les produits locaux d'exception pour créer une cuisine qui dialogue entre les continents.",
+    "mission": "Sublimer les richesses du Pacifique à travers le prisme de la grande cuisine française.",
+    "since": "2015",
+    "stats": [
+      { "value": "9", "label": "Années d'excellence" },
+      { "value": "100%", "label": "Produits locaux" },
+      { "value": "3", "label": "Étoiles Gault & Millau" }
+    ],
+    "image": "/images/about.png",
+    "imageAlt": "Le chef en cuisine"
+  },
+  "menu": [
+    {
+      "category": "Entrées",
+      "items": [
+        {
+          "name": "Tartare de thon rouge",
+          "description": "Avocat, sésame torréfié, émulsion yuzu",
+          "price": 24,
+          "tag": "Signature"
+        },
+        {
+          "name": "Velouté de corail",
+          "description": "Homard, crème de citronnelle, huile de truffe",
+          "price": 19,
+          "tag": null
+        },
+        {
+          "name": "Foie gras poêlé",
+          "description": "Figue rôtie, pain brioché maison, gel de porto",
+          "price": 28,
+          "tag": "Chef"
+        }
+      ]
+    },
+    {
+      "category": "Plats",
+      "items": [
+        {
+          "name": "Filet de bœuf Wagyu",
+          "description": "Pomme dauphine, sauce bordelaise, légumes du moment",
+          "price": 68,
+          "tag": "Signature"
+        },
+        {
+          "name": "Saint-Jacques poêlées",
+          "description": "Risotto à l'encre, chorizo ibérique, tuile de parmesan",
+          "price": 52,
+          "tag": null
+        },
+        {
+          "name": "Pigeonneau en croûte",
+          "description": "Jus corsé, gratin dauphinois, raisins confits",
+          "price": 58,
+          "tag": "Chef"
+        }
+      ]
+    },
+    {
+      "category": "Desserts",
+      "items": [
+        {
+          "name": "Soufflé au Grand Marnier",
+          "description": "Crème anglaise à la vanille Bourbon",
+          "price": 18,
+          "tag": null
+        },
+        {
+          "name": "Pavlova tropical",
+          "description": "Fruits de la passion, mangue, crème légère",
+          "price": 16,
+          "tag": "Signature"
+        },
+        {
+          "name": "Fondant au chocolat Valrhona",
+          "description": "Glace vanille Tahiti, caramel fleur de sel",
+          "price": 17,
+          "tag": "Chef"
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    { "src": "/images/hero.png", "alt": "Salle principale du restaurant" }
+  ],
+  "features": [],
+  "reservation": {
+    "heading": "Réservez votre table",
+    "subheading": "Une expérience sur mesure vous attend. Nous confirmons chaque réservation dans les 24 heures.",
+    "note": "Pour les groupes de plus de 8 personnes ou les événements privés, veuillez nous contacter directement par téléphone.",
+    "image": "/images/reservation-bg.jpg"
+  },
+  "testimonials": [
+    {
+      "author": "Isabelle M.",
+      "location": "Paris, France",
+      "rating": 5,
+      "text": "Une soirée absolument mémorable. Le filet de bœuf Wagyu était une révélation — fondant, parfaitement assaisonné, servi avec une élégance rare. Le service, discret et attentionné, n'a pas eu un seul faux pas."
+    },
+    {
+      "author": "Thomas & Claire R.",
+      "location": "Sydney, Australie",
+      "rating": 5,
+      "text": "Nous étions de passage en Nouvelle-Calédonie pour notre anniversaire de mariage. Le Beaumont a transformé ce voyage en quelque chose d'inoubliable. Le chef est venu nous saluer en fin de repas — un geste touchant."
+    },
+    {
+      "author": "Kenji Watanabe",
+      "location": "Tokyo, Japon",
+      "rating": 5,
+      "text": "La carte des vins est d'une profondeur impressionnante, et le sommelier a su guider nos choix avec une précision remarquable. Le soufflé au Grand Marnier était tout simplement parfait."
+    },
+    {
+      "author": "Sophie D.",
+      "location": "Nouméa",
+      "rating": 5,
+      "text": "Mon restaurant préféré depuis des années. Chaque saison apporte son lot de nouvelles créations, toujours surprenantes, toujours ancrées dans les produits du terroir calédonien. Une adresse incontournable."
+    }
+  ],
+  "location": {
+    "coordinates": { "lat": -22.2758, "lng": 166.4581 },
+    "mapsUrl": "https://maps.google.com/?q=-22.2758,166.4581",
+    "neighborhood": "Centre-ville",
+    "parkingNote": "Parking souterrain disponible à 200m — Place des Cocotiers"
+  }
+}

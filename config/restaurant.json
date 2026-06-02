@@ -1,62 +1,97 @@
 {
   "meta": {
-    "name": "Le Beaumont",
-    "tagline": "Une expérience gastronomique sans pareille",
-    "description": "Restaurant gastronomique au cœur de Nouméa",
+    "name": "Indian Gourmet",
+    "tagline": "L’authenticité de la cuisine indienne au cœur de Nouméa",
+    "description": "Restaurant indien raffiné proposant une cuisine traditionnelle et parfumée en centre-ville de Nouméa.",
     "locale": "fr-NC",
-    "primaryColor": "#C9A96E",
-    "accentColor": "#1A1A1A"
+    "image": "/images/logo.png",
+    "imageAlt": "Restaurant Indian Gourmet à Nouméa"
   },
   "contact": {
-    "phone": "+687261234",
-    "address": "12 Rue de la République, Nouméa, Nouvelle-Calédonie"
+    "phone": "28.42.21",
+    "phoneBtn": "+687284221",
+    "address": "37 rue de Verdun - Centre ville Nouméa, 98800, Nouvelle-Calédonie"
   },
   "hours": {
-    "monday": null,
-    "tuesday": { "open": "12:00", "close": "14:30" },
-    "wednesday": { "open": "12:00", "close": "14:30" },
-    "thursday": { "open": "12:00", "close": "14:30" },
-    "friday": { "open": "12:00", "close": "14:30" },
-    "saturday": { "open": "19:00", "close": "22:30" },
-    "sunday": { "open": "12:00", "close": "15:00" }
+    "monday": {
+      "periods": [
+        { "open": "11:00", "close": "13:30" },
+        { "open": "18:00", "close": "22:00" }
+      ]
+    },
+    "tuesday": {
+      "periods": [
+        { "open": "11:00", "close": "13:30" },
+        { "open": "18:00", "close": "22:00" }
+      ]
+    },
+    "wednesday": {
+      "periods": [
+        { "open": "11:00", "close": "13:30" },
+        { "open": "18:00", "close": "22:00" }
+      ]
+    },
+    "thursday": {
+      "periods": [
+        { "open": "11:00", "close": "13:30" },
+        { "open": "18:00", "close": "22:00" }
+      ]
+    },
+    "friday": {
+      "periods": [
+        { "open": "11:00", "close": "13:30" },
+        { "open": "18:00", "close": "22:00" }
+      ]
+    },
+    "saturday": null,
+    "sunday": null
   },
   "social": {
-    "instagram": "https://instagram.com/lebeaumont",
-    "facebook": "https://facebook.com/lebeaumont"
+    "instagram": "https://www.instagram.com/indiangourmetnc/",
+    "facebook": "https://www.facebook.com/indiangourmetnoumea"
   },
   "about": {
-    "story": "Né d'une passion pour la gastronomie française et d'un amour profond pour la Nouvelle-Calédonie, Le Beaumont est un lieu où chaque assiette raconte une histoire. Depuis 2015, notre chef puise dans les produits locaux d'exception pour créer une cuisine qui dialogue entre les continents.",
-    "mission": "Sublimer les richesses du Pacifique à travers le prisme de la grande cuisine française.",
+    "story": "Depuis 2015, Indian Gourmet invite les amateurs de saveurs authentiques à découvrir une cuisine indienne généreuse et raffinée au cœur de Nouméa. Entre épices délicates, recettes traditionnelles et accueil chaleureux, chaque repas est une immersion culinaire unique.",
+    "mission": "Faire voyager nos clients à travers les saveurs emblématiques de l’Inde dans une atmosphère élégante et conviviale.",
     "since": "2015",
     "stats": [
-      { "value": "9", "label": "Années d'excellence" },
-      { "value": "100%", "label": "Produits locaux" },
-      { "value": "3", "label": "Étoiles Gault & Millau" }
+      {
+        "value": "4.3",
+        "label": "Note moyenne clients"
+      },
+      {
+        "value": "78",
+        "label": "avis vérifiés"
+      },
+      {
+        "value": "11+",
+        "label": "Années de passion"
+      }
     ],
-    "image": "/images/about.png",
-    "imageAlt": "Le chef en cuisine"
+    "image": "/images/about.jpg",
+    "imageAlt": "Cuisine indienne authentique chez Indian Gourmet"
   },
   "menu": [
     {
       "category": "Entrées",
       "items": [
         {
-          "name": "Tartare de thon rouge",
-          "description": "Avocat, sésame torréfié, émulsion yuzu",
-          "price": 24,
-          "tag": "Signature"
-        },
-        {
-          "name": "Velouté de corail",
-          "description": "Homard, crème de citronnelle, huile de truffe",
-          "price": 19,
+          "name": "Pakora de legumes",
+          "description": "Mix de légumes frais enrobe d'une pâte de farine de riz et de lentilles, frit dans une huile végétale.",
+          "price": 950,
           "tag": null
         },
         {
-          "name": "Foie gras poêlé",
-          "description": "Figue rôtie, pain brioché maison, gel de porto",
-          "price": 28,
-          "tag": "Chef"
+          "name": "Duo de Samoussas",
+          "description": "Bœuf et légumes",
+          "price": 950,
+          "tag": null
+        },
+        {
+          "name": "Chicken Sixty Five",
+          "description": "Nuggets de poulet maison façon tandoori servis avec oignons et citron.",
+          "price": 1000,
+          "tag": null
         }
       ]
     },
@@ -64,22 +99,22 @@
       "category": "Plats",
       "items": [
         {
-          "name": "Filet de bœuf Wagyu",
-          "description": "Pomme dauphine, sauce bordelaise, légumes du moment",
-          "price": 68,
-          "tag": "Signature"
-        },
-        {
-          "name": "Saint-Jacques poêlées",
-          "description": "Risotto à l'encre, chorizo ibérique, tuile de parmesan",
-          "price": 52,
+          "name": "Gourma d'agneau - Lamb Korma",
+          "description": "Curry emblématique d'agneau mariné au yaourt maison, mélangé à de l'oignon, de l'ail, du gingembre, de la cannelle, des clous de girofle et un curry de Pondichéry.",
+          "price": 2950,
           "tag": null
         },
         {
-          "name": "Pigeonneau en croûte",
-          "description": "Jus corsé, gratin dauphinois, raisins confits",
-          "price": 58,
-          "tag": "Chef"
+          "name": "Curry de boulettes d'agneau - Indian lamb meatballs curry",
+          "description": "Boulettes de gigot d'agneau haché, marinées aux herbes et épices, mijotées dans un curry doux aux saveurs de cumin, garam masala et gingembre.",
+          "price": 2950,
+          "tag": null
+        },
+        {
+          "name": "Biryani d'agneau - Lamb Biryani",
+          "description": "Riz Basmati et souris d'agneau lentement cuits avec des herbes aromatiques, des épices, et une purée de gingembre, d'oignon et d'ail.",
+          "price": 3100,
+          "tag": null
         }
       ]
     },
@@ -87,66 +122,77 @@
       "category": "Desserts",
       "items": [
         {
-          "name": "Soufflé au Grand Marnier",
-          "description": "Crème anglaise à la vanille Bourbon",
-          "price": 18,
+          "name": "Creme Brulee au Parfum du Moment",
+          "description": null,
+          "price": 800,
           "tag": null
         },
         {
-          "name": "Pavlova tropical",
-          "description": "Fruits de la passion, mangue, crème légère",
-          "price": 16,
-          "tag": "Signature"
+          "name": "Mousse au Chocolat aux Epices Douces",
+          "description": null,
+          "price": 950,
+          "tag": null
         },
         {
-          "name": "Fondant au chocolat Valrhona",
-          "description": "Glace vanille Tahiti, caramel fleur de sel",
-          "price": 17,
-          "tag": "Chef"
+          "name": "Gulab Jam",
+          "description": null,
+          "price": 850,
+          "tag": null
         }
       ]
     }
   ],
   "gallery": [
-    { "src": "/images/hero.png", "alt": "Salle principale du restaurant" }
+    {
+      "src": "/images/hero.jpg",
+      "alt": "Salle du restaurant Indian Gourmet à Nouméa"
+    }
   ],
-  "features": [],
+  "features": [
+    "Cuisine indienne authentique",
+    "Recettes traditionnelles et épices raffinées",
+    "Situé en plein centre-ville de Nouméa",
+    "Ambiance chaleureuse et élégante"
+  ],
   "reservation": {
     "heading": "Réservez votre table",
-    "subheading": "Une expérience sur mesure vous attend. Nous confirmons chaque réservation dans les 24 heures.",
-    "note": "Pour les groupes de plus de 8 personnes ou les événements privés, veuillez nous contacter directement par téléphone.",
+    "subheading": "Profitez d’une expérience culinaire indienne raffinée au cœur de Nouméa.",
+    "note": "Pour les groupes et événements privés, contactez-nous directement par téléphone.",
     "image": "/images/reservation-bg.jpg"
   },
   "testimonials": [
     {
-      "author": "Isabelle M.",
-      "location": "Paris, France",
+      "author": "Mihi M.",
+      "location": "Nouvelle-Calédonie",
       "rating": 5,
-      "text": "Une soirée absolument mémorable. Le filet de bœuf Wagyu était une révélation — fondant, parfaitement assaisonné, servi avec une élégance rare. Le service, discret et attentionné, n'a pas eu un seul faux pas."
+      "text": "Super bon! Service très agréable, avec le sourire 😊🙌 Et cette crème glacée à la pistache faite maison avec son coulis de mangue… un régal ❤️"
     },
     {
-      "author": "Thomas & Claire R.",
-      "location": "Sydney, Australie",
+      "author": "Enola M.",
+      "location": "Nouvelle-Calédonie",
       "rating": 5,
-      "text": "Nous étions de passage en Nouvelle-Calédonie pour notre anniversaire de mariage. Le Beaumont a transformé ce voyage en quelque chose d'inoubliable. Le chef est venu nous saluer en fin de repas — un geste touchant."
+      "text": "Excellente expérience dans ce restaurant indien ! Les plats étaient vraiment délicieux, pleins de saveurs et très bien présentés. Un énorme plus pour le service : le serveur était adorable, attentionné et très professionnel, ce qui a rendu le moment encore plus agréable. On se sent vraiment bien accueilli. Je recommande vivement et nous reviendrons avec plaisir !"
     },
     {
-      "author": "Kenji Watanabe",
-      "location": "Tokyo, Japon",
+      "author": "Maxime S.",
+      "location": "Nouvelle-Calédonie",
       "rating": 5,
-      "text": "La carte des vins est d'une profondeur impressionnante, et le sommelier a su guider nos choix avec une précision remarquable. Le soufflé au Grand Marnier était tout simplement parfait."
+      "text": "Un accueil et un service aux petits soins. Un cadre agréable et soigneusement décoré...: on s'est régalés ! Dommage que nous soyons limités à 5 étoiles !"
     },
     {
-      "author": "Sophie D.",
-      "location": "Nouméa",
+      "author": "Karine K.",
+      "location": "Nouvelle-Calédonie",
       "rating": 5,
-      "text": "Mon restaurant préféré depuis des années. Chaque saison apporte son lot de nouvelles créations, toujours surprenantes, toujours ancrées dans les produits du terroir calédonien. Une adresse incontournable."
+      "text": "Dans son patio, en toute intimite, voici un lieu a decouvrir ! Une cuisine indienne tres savoureuse et subtilement epicee, un delice...  Un service et un acceuil au petit soin. 💜 Merci ! Et pour clore le repas, nous avons adore la glace a la pistache faite maison 😋"
     }
   ],
   "location": {
-    "coordinates": { "lat": -22.2758, "lng": 166.4581 },
-    "mapsUrl": "https://maps.google.com/?q=-22.2758,166.4581",
+    "coordinates": {
+      "lat": -22.27212031026298,
+      "lng": 166.44405462778337
+    },
+    "mapsUrl": "https://maps.app.goo.gl/i6GgBmJBzb6Ds6666",
     "neighborhood": "Centre-ville",
-    "parkingNote": "Parking souterrain disponible à 200m — Place des Cocotiers"
+    "parkingNote": "Stationnement disponible à proximité dans le centre-ville de Nouméa"
   }
 }

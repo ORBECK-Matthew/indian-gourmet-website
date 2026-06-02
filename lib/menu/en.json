@@ -1,0 +1,339 @@
+[
+  {
+    "title": "Signature Dishes",
+    "subtitle": "SERVED WITH FRAGRANT INDIAN-SPICED RICE",
+    "dishes": [
+      {
+        "name": "Lamb Korma",
+        "nameBilingual": "Lamb Korma",
+        "description": "Signature lamb curry marinated in homemade yogurt, blended with onion, garlic, ginger, cinnamon, cloves, and Pondicherry curry spices.",
+        "price": 2950,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Lamb Meatball Curry",
+        "nameBilingual": "Indian Lamb Meatballs Curry",
+        "description": "Minced leg of lamb meatballs marinated with herbs and spices, simmered in a mild curry flavored with cumin, garam masala, and ginger.",
+        "price": 2950,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Lamb Biryani",
+        "nameBilingual": "Lamb Biryani",
+        "description": "Basmati rice and slow-cooked lamb shank prepared with aromatic herbs, spices, and a ginger, onion, and garlic puree.",
+        "price": 3100,
+        "badges": ["gluten-free", "medium-spicy"]
+      },
+      {
+        "name": "Chicken Tandoori",
+        "description": "Crispy lentil patties served with three homemade chutneys: mango, mint-coriander, and tamarind.",
+        "price": 2800,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Madras Chicken Korma",
+        "description": "Chicken breast and potatoes simmered in a traditional Madras curry infused with South Indian spices.",
+        "price": 2800,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Butter Chicken",
+        "description": "Tender chicken pieces cooked in a rich tomato, cream, cardamom, and garam masala sauce.",
+        "price": 2900,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Tandoori Chicken Biryani",
+        "description": "Steamed basmati rice with spices and ginger, served with grilled tandoori-marinated chicken pieces and curry sauce.",
+        "price": 3000,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Fried Pork",
+        "description": "Marinated pork pieces sautéed with chili, garam masala, fennel, cumin, garlic, onions, and tomatoes.",
+        "price": 2900,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Beef Vindaloo",
+        "description": "Sautéed beef slowly simmered in a fragrant vindaloo curry with cumin, ginger, garlic, and chili.",
+        "price": 2900,
+        "badges": ["very-spicy"]
+      },
+      {
+        "name": "Malabar Fish Fry",
+        "description": "Fish fillet coated in mild spices, served with lentil dhal.",
+        "price": 2800,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Fish Colombo",
+        "description": "Fresh market fish fillet simmered in Colombo curry with tamarind, coconut milk, and mild spices.",
+        "price": 3100,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Raal Varouval",
+        "description": "Sautéed prawns with fresh tomatoes, ginger, garlic, onions, cumin, and South Indian curry spices.",
+        "price": 3100,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Raal Malabar",
+        "description": "Local prawns simmered in a fragrant Malabar curry with mild spices and ginger.",
+        "price": 3100,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Classic Indian Gourmet Salad",
+        "description": "Fresh green salad and raw vegetables with tandoori chicken pieces, tomatoes, poached egg, and homemade sweet-and-sour dressing.",
+        "price": 2600,
+        "badges": ["gluten-free"]
+      },
+      {
+        "name": "Indian Gourmet Samosa Salad",
+        "description": "Fresh salad and raw vegetables served with crispy samosas.",
+        "price": 2600,
+        "badges": []
+      },
+      {
+        "name": "Indian Gourmet Prawn Salad",
+        "description": "Fresh green salad and raw vegetables served with lightly spiced tandoori prawns.",
+        "price": 2900,
+        "badges": ["very-spicy"]
+      }
+    ]
+  },
+  {
+    "title": "THALIS",
+    "subtitle": null,
+    "dishes": [
+      {
+        "name": "Discovery Thali",
+        "nameBilingual": "Discovery Thali",
+        "description": "Lamb Korma, Beef Vindaloo, and Butter Chicken.",
+        "price": 3300,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Mixed Thali",
+        "nameBilingual": "Mixed Thali",
+        "description": "Two meats and two seasonal vegetables.",
+        "price": 3000,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Vegetarian Thali",
+        "nameBilingual": "Vegetarian Thali",
+        "description": "A trio of vegetables prepared in different styles, served with papadam and lentil dhal.",
+        "price": 2800,
+        "badges": ["gluten-free", "vegetarian", "spicy"]
+      }
+    ]
+  },
+  {
+    "title": "KIDS MENU",
+    "subtitle": null,
+    "dishes": [
+      {
+        "name": "1 main dish and 1 drink of your choice",
+        "description": "Fruit syrup drink or fruit juice",
+        "price": 1800,
+        "badges": []
+      }
+    ]
+  },
+  {
+    "title": "CHEF'S SPECIALS",
+    "subtitle": "Discover exclusive creations on the specials board!",
+    "dishes": []
+  },
+  {
+    "title": "Starters and Sides",
+    "subtitle": "Homemade accompaniments",
+    "dishes": [
+      {
+        "name": "Vegetable Pakora",
+        "description": "Fresh mixed vegetables coated in a rice and lentil flour batter, deep-fried in vegetable oil.",
+        "price": 950,
+        "badges": ["gluten-free", "vegetarian"]
+      },
+      {
+        "name": "Samosa Duo",
+        "description": "(Beef and vegetables)",
+        "price": 950,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Vegetable Samosa Duo",
+        "description": "(Vegetables)",
+        "price": 900,
+        "badges": ["vegetarian", "spicy"]
+      },
+      {
+        "name": "Chicken Sixty Five",
+        "description": "Homemade tandoori-style chicken nuggets served with onions and lemon.",
+        "price": 1000,
+        "badges": ["spicy"]
+      }
+    ]
+  },
+  {
+    "title": "BREADS AND FLATBREADS",
+    "dishes": [
+      {
+        "name": "Chapati (White or Whole Wheat)",
+        "description": null,
+        "price": 600,
+        "badges": []
+      },
+      {
+        "name": "Plain Naan",
+        "description": "Naan topped with roasted garlic and melted cheese, baked in a tandoor oven.",
+        "price": 650,
+        "badges": []
+      },
+      {
+        "name": "Garlic Naan",
+        "description": null,
+        "price": 700,
+        "badges": []
+      },
+      {
+        "name": "Cheese Naan",
+        "description": null,
+        "price": 850,
+        "badges": []
+      },
+      {
+        "name": "Garlic Cheese Naan",
+        "description": null,
+        "price": 890,
+        "badges": []
+      },
+      {
+        "name": "Naan Assortment (Plain, Garlic, Cheese) with Curry Sauce",
+        "description": null,
+        "price": 2150,
+        "badges": []
+      },
+      {
+        "name": "Papadam (per piece)",
+        "description": null,
+        "price": 150,
+        "badges": []
+      }
+    ]
+  },
+  {
+    "title": "SIDE BOWLS",
+    "dishes": [
+      {
+        "name": "Dhal",
+        "description": null,
+        "price": 800,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Rice",
+        "description": null,
+        "price": 600,
+        "badges": ["vegetarian"]
+      },
+      {
+        "name": "Homemade Fries",
+        "description": null,
+        "price": 600,
+        "badges": ["vegetarian"]
+      }
+    ]
+  },
+  {
+    "title": "SAUCES AND CONDIMENTS",
+    "dishes": [
+      {
+        "name": "Fresh Fruit Chutney",
+        "description": null,
+        "price": 300,
+        "badges": ["vegetarian"]
+      },
+      {
+        "name": "Pickled Chilies",
+        "description": null,
+        "price": 300,
+        "badges": ["vegetarian"]
+      },
+      {
+        "name": "Mint Raita",
+        "description": null,
+        "price": 350,
+        "badges": ["vegetarian"]
+      }
+    ]
+  },
+  {
+    "title": "SWEET CREATIONS",
+    "dishes": [
+      {
+        "name": "Crème Brûlée of the Moment",
+        "description": null,
+        "price": 800,
+        "badges": []
+      },
+      {
+        "name": "Chocolate Mousse with Mild Spices",
+        "description": null,
+        "price": 950,
+        "badges": []
+      },
+      {
+        "name": "Gulab Jamun",
+        "description": null,
+        "price": 850,
+        "badges": []
+      },
+      {
+        "name": "Kesari Halva",
+        "description": null,
+        "price": 800,
+        "badges": []
+      },
+      {
+        "name": "Fruit Halva",
+        "description": null,
+        "price": 1000,
+        "badges": []
+      },
+      {
+        "name": "Kulfi",
+        "description": null,
+        "price": 950,
+        "badges": []
+      },
+      {
+        "name": "Cheesecake of the Moment",
+        "description": null,
+        "price": 1100,
+        "badges": []
+      },
+      {
+        "name": "Ice Cream",
+        "description": "1 scoop | 250F, 2 scoops | 470F, 3 scoops | 700F",
+        "price": 250,
+        "badges": []
+      },
+      {
+        "name": "Gourmet Coffee or Tea (3 desserts and 1 hot drink)",
+        "description": null,
+        "price": 1300,
+        "badges": []
+      },
+      {
+        "name": "Light Coffee or Tea (1 dessert and 1 hot drink)",
+        "description": null,
+        "price": 900,
+        "badges": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,339 @@
+[
+  {
+    "title": "Les Incontournables",
+    "subtitle": "SERVIS AVEC UN RIZ PARFUME AUX SAVEURS INDIENNES",
+    "dishes": [
+      {
+        "name": "Gourma d'agneau",
+        "nameBilingual": "Lamb Korma",
+        "description": "Curry emblématique d'agneau mariné au yaourt maison, mélangé à de l'oignon, de l'ail, du gingembre, de la cannelle, des clous de girofle et un curry de Pondichery.",
+        "price": 2950,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Curry de boulettes d'agneau",
+        "nameBilingual": "Indian lamb meatballs curry",
+        "description": "Boulettes de gigot d'agneau haché, marinees aux herbes et épices, mijotées dans un curry doux aux saveurs de cumin, garam masala et gingembre.",
+        "price": 2950,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Biryani d'agneau",
+        "nameBilingual": "Lamb Biryani",
+        "description": "Riz Basmati et souris d'agneau lentement cuits avec des herbes aromatiques, des épices, et une purée de gingembre, d'oignon et d'ail.",
+        "price": 3100,
+        "badges": ["gluten-free", "medium-spicy"]
+      },
+      {
+        "name": "Chicken Tandoorl",
+        "description": "Galettes croustillantes de lentilles servies avec trois chutneys maison : mangue, menthe-coriandre et tamarin.",
+        "price": 2800,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Madras Chicken Gourma",
+        "description": "Blancs de poulet et pommes de terre mijotes dans un curry Madras traditionnel, parfume aux épices du Sud de l'Inde.",
+        "price": 2800,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Butter Chicken",
+        "description": "Morceaux de poulet tendres cuits dans une sauce onctueuse à base de tomate, creme, cardamome et Garam Masala.",
+        "price": 2900,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Biryani au poulet tandoori",
+        "description": "Riz basmati aux épices et gingembre cuit à la vapeur, servi avec des morceaux de poulet marines tandoori et grilles, accompagne de sa sauce curry.",
+        "price": 3000,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Porc frit",
+        "description": "Morceaux de porc marines et sautes avec un mélange de piment, garam masala, fenouil, cumin, ail, oignons et tomates.",
+        "price": 2900,
+        "badges": ["medium-spicy"]
+      },
+      {
+        "name": "Boeuf Vindaloo",
+        "description": "Bouf saute puis mijoté dans un curry vindaloo parfumé, releve au cumin, gingembre, ail et piment.",
+        "price": 2900,
+        "badges": ["very-spicy"]
+      },
+      {
+        "name": "Fish Fry Malabar",
+        "description": "Filet de poisson en croute d'epices douces, servi avec un dhal de lentilles.",
+        "price": 2800,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Fish Colombo",
+        "description": "Filet de poisson du marche mijote dans un curry Colombo avec tamarin, lait de coco, et épices douces.",
+        "price": 3100,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Raal Varouval",
+        "description": "Crevettes sautees avec des tomates fraiches, du gingembre, de l'ail, de l'oignon, du cumin et du curry du Sud de l'Inde.",
+        "price": 3100,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Raal Malabar",
+        "description": "Crevettes locales mijotées dans un curry Malabar parfumé aux épices douces et au gingembre.",
+        "price": 3100,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Salade Indian Gourmet classique",
+        "description": "Mélange frais de salade verte, crudités, morceaux de poulet Tandoori, tomates, œuf poché et vinaigrette aigre-douce maison.",
+        "price": 2600,
+        "badges": ["gluten-free"]
+      },
+      {
+        "name": "Salade Indian Gourmet samoussas",
+        "description": "Mélange frais de salade et crudités accompagné de samoussas croustillants.",
+        "price": 2600,
+        "badges": []
+      },
+      {
+        "name": "Salade Indian Gourmet aux crevettes",
+        "description": "Melange frais de salade verte et crudites, accompagne de crevettes tandoori légèrement épicées.",
+        "price": 2900,
+        "badges": ["very-spicy"]
+      }
+    ]
+  },
+  {
+    "title": "LES THALIS",
+    "subtitle": null,
+    "dishes": [
+      {
+        "name": "Thali Decouverte",
+        "nameBilingual": "Discovery Thali",
+        "description": "Gourma d'agneau, Bouf Vindaloo, et Butter Chicken.",
+        "price": 3300,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Thali Mixte",
+        "nameBilingual": "Mixed Thali",
+        "description": "Deux viandes et deux légumes selon le marché.",
+        "price": 3000,
+        "badges": ["gluten-free", "spicy"]
+      },
+      {
+        "name": "Thali Vegetarien",
+        "nameBilingual": "Vegetarian Thali",
+        "description": "Trio de legumes préparés de facon varlée, servi avec un papadam et un dhal de lentille.",
+        "price": 2800,
+        "badges": ["gluten-free", "vegetarian", "spicy"]
+      }
+    ]
+  },
+  {
+    "title": "MENU ENFANT",
+    "subtitle": null,
+    "dishes": [
+      {
+        "name": "1 plat et 1 boisson au choix",
+        "description": "sirop a l'eau ou jus de fruits",
+        "price": 1800,
+        "badges": []
+      }
+    ]
+  },
+  {
+    "title": "NOS SUGGESTIONS DU MOMENT",
+    "subtitle": "Decouvrez des créations exclusives sur l'ardoise !",
+    "dishes": []
+  },
+  {
+    "title": "Nos Sauces et Condiments",
+    "subtitle": "Accompagnements maison",
+    "dishes": [
+      {
+        "name": "Pakora de légumes",
+        "description": "Mix de légumes frais enrobé d'une pate de farine de riz et de lentilles, frit dans une huile vegétale.",
+        "price": 950,
+        "badges": ["gluten-free", "vegetarian"]
+      },
+      {
+        "name": "Duo de Samoussas",
+        "description": "(Bouf et legumes | Beef and vegetables)",
+        "price": 950,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Duo de Samoussas ",
+        "description": "(Légumes | Vegetables)",
+        "price": 900,
+        "badges": ["vegetarian", "spicy"]
+      },
+      {
+        "name": "Chicken Sixty Five",
+        "description": "Nuggets de poulet maison façon tandoori servis avec oignons et citron.",
+        "price": 1000,
+        "badges": ["spicy"]
+      }
+    ]
+  },
+  {
+    "title": "NOS PAINS ET GALETTES",
+    "dishes": [
+      {
+        "name": "Chapati (Blanc ou complet)",
+        "description": null,
+        "price": 600,
+        "badges": []
+      },
+      {
+        "name": "Naan Nature",
+        "description": "Naan garni d'ail confit et de fromage fondu, gratiné au four tandoor.",
+        "price": 650,
+        "badges": []
+      },
+      {
+        "name": "Naan a l'Ail",
+        "description": null,
+        "price": 700,
+        "badges": []
+      },
+      {
+        "name": "Naan au Fromage",
+        "description": null,
+        "price": 850,
+        "badges": []
+      },
+      {
+        "name": "Naan a l'Ail et au Fromage",
+        "description": null,
+        "price": 890,
+        "badges": []
+      },
+      {
+        "name": "Assortiment de Naans (Nature, Ail, Fromage) avec sauce curry",
+        "description": null,
+        "price": 2150,
+        "badges": []
+      },
+      {
+        "name": "Papadam (par pièce)",
+        "description": null,
+        "price": 150,
+        "badges": []
+      }
+    ]
+  },
+  {
+    "title": "NOS BOLS : UNE SELECTION D'ACCOMPAGNEMENTS",
+    "dishes": [
+      {
+        "name": "Dhal",
+        "description": null,
+        "price": 800,
+        "badges": ["spicy"]
+      },
+      {
+        "name": "Riz",
+        "description": null,
+        "price": 600,
+        "badges": ["vegetarian"]
+      },
+      {
+        "name": "Frites Maison",
+        "description": null,
+        "price": 600,
+        "badges": ["vegetarian"]
+      }
+    ]
+  },
+  {
+    "title": "NOS SAUCES ET CONDIMENTS",
+    "dishes": [
+      {
+        "name": "Chutney de Fruits Frais",
+        "description": null,
+        "price": 300,
+        "badges": ["vegetarian"]
+      },
+      {
+        "name": "Achards de Piments",
+        "description": null,
+        "price": 300,
+        "badges": ["vegetarian"]
+      },
+      {
+        "name": "Raïta Menthe",
+        "description": null,
+        "price": 350,
+        "badges": ["vegetarian"]
+      }
+    ]
+  },
+  {
+    "title": "NOS CREATIONS SUCREES",
+    "dishes": [
+      {
+        "name": "Creme Brulee au Parfum du Moment",
+        "description": null,
+        "price": 800,
+        "badges": []
+      },
+      {
+        "name": "Mousse au Chocolat aux Epices Douces",
+        "description": null,
+        "price": 950,
+        "badges": []
+      },
+      {
+        "name": "Gulab Jam",
+        "description": null,
+        "price": 850,
+        "badges": []
+      },
+      {
+        "name": "Kesari Halva",
+        "description": null,
+        "price": 800,
+        "badges": []
+      },
+      {
+        "name": "Halva aux fruits",
+        "description": null,
+        "price": 1000,
+        "badges": []
+      },
+      {
+        "name": "Gulfi",
+        "description": null,
+        "price": 950,
+        "badges": []
+      },
+      {
+        "name": "Cheesecake du moment",
+        "description": null,
+        "price": 1100,
+        "badges": []
+      },
+      {
+        "name": "Glaces",
+        "description": "1 boule | 250F, 2 boules | 470F, 3 boules | 700F",
+        "price": 250,
+        "badges": []
+      },
+      {
+        "name": "Cafe ou The Gourmand (3 desserts et 1 boisson chaude)",
+        "description": null,
+        "price": 1300,
+        "badges": []
+      },
+      {
+        "name": "Cafe ou The Plume (1 dessert et 1 boisson chaude)",
+        "description": null,
+        "price": 900,
+        "badges": []
+      }
+    ]
+  }
+]

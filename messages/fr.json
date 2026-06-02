@@ -1,0 +1,373 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "reserve": "Réserver",
+    "reviews": "Avis",
+    "contact": "Contact",
+    "reserveBtn": "Réserver",
+    "call": "Appeler"
+  },
+  "hero": {
+    "tagline": "L'authenticité de la cuisine indienne au cœur de Nouméa",
+    "since": "Depuis",
+    "sinceYear": "2015",
+    "badge": {
+      "cuisine": "Cuisine indienne & française",
+      "hours": "Horaires : {hours}",
+      "city": "Ville : {address}"
+    },
+    "cta": {
+      "reserve": "Réserver une table",
+      "menu": "Voir le menu"
+    },
+    "closedToday": "Fermé aujourd'hui",
+    "hoursLabel": "Horaires : {hours}",
+    "cityLabel": "Ville : {address}"
+  },
+  "about": {
+    "label": "Notre histoire",
+    "heading1": "L'art de la",
+    "headingAccent": "table",
+    "heading2": "réinventé.",
+    "story": "Depuis 2015, Indian Gourmet invite les amateurs de saveurs authentiques à découvrir une cuisine indienne généreuse et raffinée au cœur de Nouméa. Entre épices délicates, recettes traditionnelles et accueil chaleureux, chaque repas est une immersion culinaire unique.",
+    "mission": "Faire voyager nos clients à travers les saveurs emblématiques de l'Inde dans une atmosphère élégante et conviviale.",
+    "cta": "Réserver une table",
+    "statsLabel": "Chiffres clés",
+    "stats": {
+      "rating": "Note moyenne clients",
+      "reviews": "Avis vérifiés",
+      "years": "Années de passion"
+    }
+  },
+  "menu": {
+    "label": "Notre carte",
+    "heading1": "Une cuisine de",
+    "headingAccent": "saison",
+    "heading2": "sans compromis.",
+    "cta": "Voir tout le menu",
+    "tabsLabel": "Catégories du menu",
+    "categories": {
+      "starters": "Entrées",
+      "mains": "Plats",
+      "desserts": "Desserts"
+    },
+    "starters": {
+      "label": "Entrées",
+      "items": [
+        {
+          "name": "Pakora de légumes",
+          "description": "Mix de légumes frais enrobé d'une pâte de farine de riz et de lentilles, frit dans une huile végétale."
+        },
+        {
+          "name": "Duo de Samoussas",
+          "description": "Bœuf et légumes"
+        },
+        {
+          "name": "Chicken Sixty Five",
+          "description": "Nuggets de poulet maison façon tandoori servis avec oignons et citron."
+        }
+      ]
+    },
+    "mains": {
+      "label": "Plats",
+      "items": [
+        {
+          "name": "Gourma d'agneau — Lamb Korma",
+          "description": "Curry emblématique d'agneau mariné au yaourt maison, mélangé à de l'oignon, de l'ail, du gingembre, de la cannelle, des clous de girofle et un curry de Pondichéry."
+        },
+        {
+          "name": "Curry de boulettes d'agneau",
+          "description": "Boulettes de gigot d'agneau haché, marinées aux herbes et épices, mijotées dans un curry doux aux saveurs de cumin, garam masala et gingembre."
+        },
+        {
+          "name": "Biryani d'agneau — Lamb Biryani",
+          "description": "Riz Basmati et souris d'agneau lentement cuits avec des herbes aromatiques, des épices, et une purée de gingembre, d'oignon et d'ail."
+        }
+      ]
+    },
+    "desserts": {
+      "label": "Desserts",
+      "items": [
+        {
+          "name": "Crème Brûlée au Parfum du Moment",
+          "description": null
+        },
+        {
+          "name": "Mousse au Chocolat aux Épices Douces",
+          "description": null
+        },
+        {
+          "name": "Gulab Jam",
+          "description": null
+        }
+      ]
+    }
+  },
+  "reservation": {
+    "label": "Réservations",
+    "heading": "Réservez votre table",
+    "subheading": "Profitez d'une expérience culinaire indienne raffinée au cœur de Nouméa.",
+    "note": "Pour les groupes et événements privés, contactez-nous directement par téléphone.",
+    "tabs": {
+      "online": "Réserver en ligne",
+      "phone": "Par téléphone",
+      "messenger": "Via Messenger"
+    },
+    "tabsLabel": "Mode de réservation",
+    "messenger": {
+      "label": "Réservation via Messenger",
+      "instructions": "Envoyez-nous un message sur Facebook — nous vous confirmons votre table rapidement.",
+      "cta": "Envoyer un message",
+      "ctaLabel": "Ouvrir Messenger — Indian Gourmet"
+    },
+    "phone": {
+      "callUs": "Appelez-nous directement",
+      "cta": "Appeler pour réserver",
+      "callLabel": "Appeler le restaurant au {phone}",
+      "ctaLabel": "Appeler le restaurant pour réserver une table"
+    },
+    "hours": {
+      "label": "Horaires",
+      "ariaLabel": "Horaires par jour",
+      "closed": "Fermé",
+      "days": {
+        "monday": "Lun",
+        "tuesday": "Mar",
+        "wednesday": "Mer",
+        "thursday": "Jeu",
+        "friday": "Ven",
+        "saturday": "Sam",
+        "sunday": "Dim"
+      }
+    },
+    "address": {
+      "ariaLabel": "Appeler: {phone}"
+    }
+  },
+  "testimonials": {
+    "label": "Ils nous font confiance",
+    "heading1": "L'expérience",
+    "headingAccent": "racontée",
+    "heading2": "par nos hôtes.",
+    "reviewsLabel": "{count} avis vérifiés",
+    "gridLabel": "Témoignages clients",
+    "carouselLabel": "Témoignages clients",
+    "carouselRoledescription": "carrousel",
+    "dotsLabel": "Témoignages",
+    "dotLabel": "Témoignage {index}",
+    "cardLabel": "Témoignage de {author}",
+    "starsLabel": "{rating} étoiles sur 5",
+    "note": "Avis collectés directement auprès de nos clients.",
+    "cta": "Vivre l'expérience",
+    "reviews": [
+      {
+        "author": "Mihi M.",
+        "location": "Nouvelle-Calédonie",
+        "rating": 5,
+        "text": "Super bon! Service très agréable, avec le sourire 😊🙌 Et cette crème glacée à la pistache faite maison avec son coulis de mangue… un régal ❤️"
+      },
+      {
+        "author": "Enola M.",
+        "location": "Nouvelle-Calédonie",
+        "rating": 5,
+        "text": "Excellente expérience dans ce restaurant indien ! Les plats étaient vraiment délicieux, pleins de saveurs et très bien présentés. Un énorme plus pour le service : le serveur était adorable, attentionné et très professionnel, ce qui a rendu le moment encore plus agréable. On se sent vraiment bien accueilli. Je recommande vivement et nous reviendrons avec plaisir !"
+      },
+      {
+        "author": "Maxime S.",
+        "location": "Nouvelle-Calédonie",
+        "rating": 5,
+        "text": "Un accueil et un service aux petits soins. Un cadre agréable et soigneusement décoré...: on s'est régalés ! Dommage que nous soyons limités à 5 étoiles !"
+      },
+      {
+        "author": "Karine K.",
+        "location": "Nouvelle-Calédonie",
+        "rating": 5,
+        "text": "Dans son patio, en toute intimite, voici un lieu a decouvrir ! Une cuisine indienne tres savoureuse et subtilement epicee, un delice...  Un service et un acceuil au petit soin. 💜 Merci ! Et pour clore le repas, nous avons adore la glace a la pistache faite maison 😋"
+      }
+    ]
+  },
+  "hoursLocation": {
+    "label": "Horaires & Accès",
+    "heading1": "Nous trouver,",
+    "headingAccent": "nous rejoindre.",
+    "status": {
+      "open": "Ouvert maintenant",
+      "closed": "Fermé actuellement",
+      "openLabel": "Restaurant actuellement ouvert",
+      "closedLabel": "Restaurant actuellement fermé"
+    },
+    "hours": {
+      "title": "Heures d'ouverture",
+      "ariaLabel": "Horaires d'ouverture",
+      "closed": "Fermé",
+      "note": "Les horaires peuvent varier lors des jours fériés et événements spéciaux. Nous vous recommandons de réserver à l'avance.",
+      "cta": "Réserver une table",
+      "days": {
+        "sunday": "Dimanche",
+        "monday": "Lundi",
+        "tuesday": "Mardi",
+        "wednesday": "Mercredi",
+        "thursday": "Jeudi",
+        "friday": "Vendredi",
+        "saturday": "Samedi"
+      }
+    },
+    "location": {
+      "parking": "Stationnement disponible à proximité dans le centre-ville de Nouméa",
+      "directions": "Obtenir l'itinéraire",
+      "directionsLabel": "Ouvrir l'itinéraire dans Google Maps"
+    }
+  },
+  "footer": {
+    "ariaLabel": "Pied de page",
+    "tagline": "L'authenticité de la cuisine indienne au cœur de Nouméa",
+    "description": "Restaurant indien raffiné proposant une cuisine traditionnelle et parfumée en centre-ville de Nouméa.",
+    "social": {
+      "ariaLabel": "Réseaux sociaux",
+      "followUs": "Suivez-nous sur {platform}"
+    },
+    "nav": {
+      "title": "Navigation",
+      "ariaLabel": "Navigation secondaire",
+      "ariaHome": "{name} — Retour à l'accueil",
+      "links": {
+        "home": "Accueil",
+        "about": "À propos",
+        "menu": "Menu",
+        "reservation": "Réservation",
+        "testimonials": "Témoignages",
+        "contact": "Contact"
+      }
+    },
+    "hours": {
+      "title": "Horaires",
+      "ariaLabel": "Horaires résumés",
+      "closed": "Fermé",
+      "days": {
+        "sunday": "Dim",
+        "monday": "Lun",
+        "tuesday": "Mar",
+        "wednesday": "Mer",
+        "thursday": "Jeu",
+        "friday": "Ven",
+        "saturday": "Sam"
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "phone": "Téléphone",
+      "address": "Adresse",
+      "cta": "Réserver"
+    },
+    "bottom": {
+      "rights": "Tous droits réservés",
+      "legal": "Mentions légales",
+      "privacy": "Confidentialité"
+    }
+  },
+  "privacyPolicy": {
+    "metadata": {
+      "title": "Politique de confidentialité | Indian Gourmet",
+      "description": "Politique de confidentialité du site Indian Gourmet édité par Netflow."
+    },
+    "badge": "RGPD & confidentialité",
+    "title": "Politique de confidentialité",
+    "intro": "Cette politique explique quelles données peuvent être collectées lors de l’utilisation du site indian-gourmet.nc ainsi que leur utilisation.",
+    "controller": {
+      "title": "Responsable du traitement",
+      "description": "Le site indian-gourmet.nc est exploité par Netflow, agence de développement web exploitée par Matthew ORBECK en Nouvelle-Calédonie.",
+      "contactText": "Pour toute question relative aux données personnelles, vous pouvez contacter :"
+    },
+    "data": {
+      "title": "Données collectées",
+      "description": "Le site collecte uniquement les données strictement nécessaires au fonctionnement des services proposés.",
+      "items": {
+        "booking": "Informations transmises lors d’une prise de rendez-vous via Cal.com",
+        "technical": "Données techniques anonymes liées à la navigation (adresse IP, navigateur, appareil)"
+      },
+      "footer": "Aucune donnée sensible n’est volontairement collectée sur le site."
+    },
+    "usage": {
+      "title": "Utilisation des données",
+      "description": "Les données collectées peuvent être utilisées pour :",
+      "items": {
+        "requests": "Répondre aux demandes des utilisateurs",
+        "booking": "Organiser les rendez-vous via Cal.com",
+        "security": "Améliorer les performances et la sécurité du site"
+      },
+      "footer": "Les données ne sont ni revendues ni utilisées à des fins publicitaires."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "description": "Le site peut utiliser des cookies techniques nécessaires au bon fonctionnement des services proposés.",
+      "footer": "Aucun cookie publicitaire ou de suivi marketing n’est utilisé à ce jour."
+    },
+    "security": {
+      "title": "Sécurité des données",
+      "description": "Des mesures raisonnables sont mises en œuvre afin de protéger les données personnelles contre l’accès non autorisé, la divulgation, la modification ou la destruction."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "description": "Conformément aux réglementations applicables relatives à la protection des données, vous disposez notamment des droits suivants :",
+      "items": {
+        "access": "Droit d’accès à vos données",
+        "rectification": "Droit de rectification",
+        "deletion": "Droit de suppression",
+        "opposition": "Droit d’opposition"
+      },
+      "contact": "Vous pouvez exercer ces droits en contactant :"
+    },
+    "updated": "Dernière mise à jour"
+  },
+  "legalNotice": {
+    "metadata": {
+      "title": "Mentions légales | Indian Gourmet",
+      "description": "Mentions légales du site Indian Gourmet édité par Netflow."
+    },
+    "badge": "Informations légales",
+    "title": "Mentions légales",
+    "intro": "Conformément aux dispositions relatives à l’édition et à l’exploitation des sites internet.",
+    "publisher": {
+      "title": "Éditeur du site",
+      "description": "Le présent site internet <site></site> est édité par :",
+      "items": {
+        "company": "Netflow, agence de développement web exploitée sous le statut de patente.",
+        "director": "Responsable de publication :",
+        "capital": "Capital social :",
+        "ridet": "RIDET :",
+        "email": "Email :",
+        "location": "Localisation : Nouvelle-Calédonie"
+      }
+    },
+    "hosting": {
+      "title": "Hébergement",
+      "description": "Le site est hébergé par <host></host>",
+      "country": "États-Unis"
+    },
+    "data": {
+      "title": "Données personnelles",
+      "description1": "Le site peut collecter certaines données limitées dans le cadre de la prise de rendez-vous via Cal.com.",
+      "description2": "Les informations transmises ne sont utilisées que dans le cadre des échanges avec les utilisateurs et ne sont jamais revendues à des tiers.",
+      "description3": "Conformément aux réglementations applicables relatives à la protection des données, vous pouvez demander l’accès, la modification ou la suppression de vos données en contactant :"
+    },
+    "intellectual": {
+      "title": "Propriété intellectuelle",
+      "description": "L’ensemble du contenu présent sur ce site (textes, images, éléments graphiques, identité visuelle, logo et structure) est protégé par les lois relatives à la propriété intellectuelle. Toute reproduction, distribution ou utilisation sans autorisation préalable est interdite."
+    },
+    "updated": "Dernière mise à jour"
+  },
+  "menuPage": {
+    "legend": "Légende",
+    "vegetarian": "Végétarien",
+    "glutenFree": "Sans gluten",
+    "spicy": "Épicé",
+    "mediumSpicy": "Moyennement relevé",
+    "hotSpicy": "Très épicé",
+    "taxIncluded": "TGC incluse"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "cta": "Retour à l'accueil"
+  }
+}

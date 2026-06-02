@@ -1,9 +1,28 @@
-// lib/types.ts
+export type Badge =
+  | "vegetarian"
+  | "gluten-free"
+  | "spicy"
+  | "medium-spicy"
+  | "very-spicy";
 
-export interface DayHours {
-  open: string;
-  close: string;
+export interface Dish {
+  name: string;
+  nameBilingual?: string;
+  description: string;
+  price: number;
+  badges?: Badge[];
+  note?: string;
 }
+
+export interface MenuSection {
+  title: string;
+  subtitle?: string;
+  dishes: Dish[];
+}
+
+export type DayHours = {
+  periods: { open: string; close: string }[];
+} | null;
 
 export interface RestaurantMeta {
   name: string;
@@ -12,29 +31,30 @@ export interface RestaurantMeta {
   locale: string;
   primaryColor: string;
   accentColor: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface RestaurantContact {
   phone: string;
+  phoneBtn: string;
   address: string;
 }
 
 export interface RestaurantHours {
-  monday: DayHours | null;
-  tuesday: DayHours | null;
-  wednesday: DayHours | null;
-  thursday: DayHours | null;
-  friday: DayHours | null;
-  saturday: DayHours | null;
-  sunday: DayHours | null;
+  monday: DayHours;
+  tuesday: DayHours;
+  wednesday: DayHours;
+  thursday: DayHours;
+  friday: DayHours;
+  saturday: DayHours;
+  sunday: DayHours;
 }
 
 export interface GalleryItem {
   src: string;
   alt: string;
 }
-
-// --- NEW ---
 
 export interface AboutStat {
   value: string;

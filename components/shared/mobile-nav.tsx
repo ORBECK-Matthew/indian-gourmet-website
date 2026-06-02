@@ -54,8 +54,9 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
           {/* Nav links */}
           <nav className="flex flex-col items-center gap-6">
             {links.map((link, i) => (
-              <motion.button
+              <motion.a
                 key={link.href}
+                href={link.href}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
@@ -63,11 +64,10 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
                   duration: 0.4,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                onClick={() => handleLinkClick(link.href)}
                 className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-4xl hover:text-[var(--brand-primary)] transition-colors duration-200 focus-visible:outline-none focus-visible:text-[var(--brand-primary)]"
               >
                 {link.label}
-              </motion.button>
+              </motion.a>
             ))}
           </nav>
 

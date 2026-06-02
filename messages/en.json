@@ -1,0 +1,373 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "reserve": "Book",
+    "reviews": "Reviews",
+    "contact": "Contact",
+    "reserveBtn": "Book a table",
+    "call": "Call"
+  },
+  "hero": {
+    "tagline": "Authentic Indian cuisine in the heart of Nouméa",
+    "since": "Since",
+    "sinceYear": "2015",
+    "badge": {
+      "cuisine": "Indian & French cuisine",
+      "hours": "Hours: {hours}",
+      "city": "City: {address}"
+    },
+    "cta": {
+      "reserve": "Book a table",
+      "menu": "View the menu"
+    },
+    "closedToday": "Closed today",
+    "hoursLabel": "Hours: {hours}",
+    "cityLabel": "City: {address}"
+  },
+  "about": {
+    "label": "Our story",
+    "heading1": "The art of",
+    "headingAccent": "dining",
+    "heading2": "reinvented.",
+    "story": "Since 2015, Indian Gourmet has been inviting lovers of authentic flavours to discover a generous and refined Indian cuisine in the heart of Nouméa. Between delicate spices, traditional recipes and warm hospitality, every meal is a unique culinary journey.",
+    "mission": "To take our guests on a journey through the iconic flavours of India in an elegant and convivial atmosphere.",
+    "cta": "Book a table",
+    "statsLabel": "Key figures",
+    "stats": {
+      "rating": "Average customer rating",
+      "reviews": "Verified reviews",
+      "years": "Years of passion"
+    }
+  },
+  "menu": {
+    "label": "Our menu",
+    "heading1": "Seasonal cuisine,",
+    "headingAccent": "crafted",
+    "heading2": "without compromise.",
+    "cta": "View full menu",
+    "tabsLabel": "Menu categories",
+    "categories": {
+      "starters": "Starters",
+      "mains": "Mains",
+      "desserts": "Desserts"
+    },
+    "starters": {
+      "label": "Starters",
+      "items": [
+        {
+          "name": "Vegetable Pakora",
+          "description": "A mix of fresh vegetables coated in a rice flour and lentil batter, fried in vegetable oil."
+        },
+        {
+          "name": "Samosa Duo",
+          "description": "Beef and vegetables"
+        },
+        {
+          "name": "Chicken Sixty Five",
+          "description": "Homemade tandoori-style chicken nuggets served with onions and lemon."
+        }
+      ]
+    },
+    "mains": {
+      "label": "Mains",
+      "items": [
+        {
+          "name": "Lamb Korma",
+          "description": "A classic lamb curry marinated in homemade yogurt, blended with onion, garlic, ginger, cinnamon, cloves and a Pondicherry curry."
+        },
+        {
+          "name": "Indian Lamb Meatballs Curry",
+          "description": "Minced lamb leg meatballs marinated with herbs and spices, simmered in a mild curry with cumin, garam masala and ginger."
+        },
+        {
+          "name": "Lamb Biryani",
+          "description": "Basmati rice and lamb shank slowly cooked with aromatic herbs, spices, and a blend of ginger, onion and garlic."
+        }
+      ]
+    },
+    "desserts": {
+      "label": "Desserts",
+      "items": [
+        {
+          "name": "Crème Brûlée of the Moment",
+          "description": null
+        },
+        {
+          "name": "Chocolate Mousse with Soft Spices",
+          "description": null
+        },
+        {
+          "name": "Gulab Jam",
+          "description": null
+        }
+      ]
+    }
+  },
+  "reservation": {
+    "label": "Reservations",
+    "heading": "Book your table",
+    "subheading": "Enjoy a refined Indian dining experience in the heart of Nouméa.",
+    "note": "For groups and private events, please contact us directly by phone.",
+    "tabs": {
+      "online": "Book online",
+      "phone": "By phone",
+      "messenger": "Via Messenger"
+    },
+    "tabsLabel": "Reservation method",
+    "messenger": {
+      "label": "Book via Messenger",
+      "instructions": "Send us a message on Facebook — we'll confirm your table as soon as possible.",
+      "cta": "Send a message",
+      "ctaLabel": "Open Messenger — Indian Gourmet"
+    },
+    "phone": {
+      "callUs": "Call us directly",
+      "cta": "Call to book",
+      "callLabel": "Call the restaurant at {phone}",
+      "ctaLabel": "Call the restaurant to book a table"
+    },
+    "hours": {
+      "label": "Opening hours",
+      "ariaLabel": "Hours by day",
+      "closed": "Closed",
+      "days": {
+        "monday": "Mon",
+        "tuesday": "Tue",
+        "wednesday": "Wed",
+        "thursday": "Thu",
+        "friday": "Fri",
+        "saturday": "Sat",
+        "sunday": "Sun"
+      }
+    },
+    "address": {
+      "ariaLabel": "Call: {phone}"
+    }
+  },
+  "testimonials": {
+    "label": "Trusted by our guests",
+    "heading1": "The experience",
+    "headingAccent": "told",
+    "heading2": "by our guests.",
+    "reviewsLabel": "{count} verified reviews",
+    "gridLabel": "Customer reviews",
+    "carouselLabel": "Customer reviews",
+    "carouselRoledescription": "carousel",
+    "dotsLabel": "Testimonials",
+    "dotLabel": "Review {index}",
+    "cardLabel": "Review by {author}",
+    "starsLabel": "{rating} stars out of 5",
+    "note": "Reviews collected directly from our guests.",
+    "cta": "Experience it yourself",
+    "reviews": [
+      {
+        "author": "Mihi M.",
+        "location": "New Caledonia",
+        "rating": 5,
+        "text": "Absolutely delicious! Very pleasant service, always with a smile 😊🙌 And that homemade pistachio ice cream with mango coulis… an absolute treat ❤️"
+      },
+      {
+        "author": "Enola M.",
+        "location": "New Caledonia",
+        "rating": 5,
+        "text": "An excellent experience at this Indian restaurant! The dishes were truly delicious, full of flavor, and beautifully presented. A huge plus for the service: the waiter was lovely, attentive, and very professional, which made the experience even more enjoyable. You really feel warmly welcomed here. Highly recommended, and we’ll gladly come back!"
+      },
+      {
+        "author": "Maxime S.",
+        "location": "New Caledonia",
+        "rating": 5,
+        "text": "A warm welcome and incredibly attentive service. A lovely setting, carefully decorated... we absolutely loved it! Too bad we’re limited to only 5 stars!"
+      },
+      {
+        "author": "Karine K.",
+        "location": "New Caledonia",
+        "rating": 5,
+        "text": "In its private patio, this is truly a place worth discovering! The Indian cuisine is incredibly flavorful and subtly spiced — a real delight... The service and hospitality were exceptionally attentive 💜 Thank you! And to finish the meal, we absolutely loved the homemade pistachio ice cream 😋"
+      }
+    ]
+  },
+  "hoursLocation": {
+    "label": "Hours & Access",
+    "heading1": "Find us,",
+    "headingAccent": "join us.",
+    "status": {
+      "open": "Open now",
+      "closed": "Currently closed",
+      "openLabel": "Restaurant currently open",
+      "closedLabel": "Restaurant currently closed"
+    },
+    "hours": {
+      "title": "Opening hours",
+      "ariaLabel": "Opening hours",
+      "closed": "Closed",
+      "note": "Opening hours may vary on public holidays and special events. We recommend booking in advance.",
+      "cta": "Book a table",
+      "days": {
+        "sunday": "Sunday",
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday"
+      }
+    },
+    "location": {
+      "parking": "Parking available nearby in downtown Nouméa",
+      "directions": "Get directions",
+      "directionsLabel": "Open directions in Google Maps"
+    }
+  },
+  "footer": {
+    "ariaLabel": "Footer",
+    "tagline": "The authenticity of Indian cuisine in the heart of Nouméa",
+    "description": "A refined Indian restaurant offering traditional and aromatic dishes in the downtown area of Nouméa.",
+    "social": {
+      "ariaLabel": "Social media",
+      "followUs": "Follow us on {platform}"
+    },
+    "nav": {
+      "title": "Navigation",
+      "ariaLabel": "Secondary navigation",
+      "ariaHome": "{name} — Back to home",
+      "links": {
+        "home": "Home",
+        "about": "About",
+        "menu": "Menu",
+        "reservation": "Reservation",
+        "testimonials": "Reviews",
+        "contact": "Contact"
+      }
+    },
+    "hours": {
+      "title": "Opening hours",
+      "ariaLabel": "Condensed hours",
+      "closed": "Closed",
+      "days": {
+        "sunday": "Sun",
+        "monday": "Mon",
+        "tuesday": "Tue",
+        "wednesday": "Wed",
+        "thursday": "Thu",
+        "friday": "Fri",
+        "saturday": "Sat"
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "phone": "Phone",
+      "address": "Address",
+      "cta": "Book a table"
+    },
+    "bottom": {
+      "rights": "All rights reserved",
+      "legal": "Legal notice",
+      "privacy": "Privacy policy"
+    }
+  },
+  "privacyPolicy": {
+    "metadata": {
+      "title": "Privacy Policy | Indian Gourmet",
+      "description": "Privacy policy of the Indian Gourmet website published by Netflow."
+    },
+    "badge": "GDPR & Privacy",
+    "title": "Privacy Policy",
+    "intro": "This policy explains what data may be collected while using indian-gourmet.nc and how it is used.",
+    "controller": {
+      "title": "Data Controller",
+      "description": "The indian-gourmet.nc website is operated by Netflow, a web development agency operated by Matthew ORBECK in New Caledonia.",
+      "contactText": "For any questions regarding personal data, you may contact:"
+    },
+    "data": {
+      "title": "Collected Data",
+      "description": "The website only collects data strictly necessary for the operation of the services provided.",
+      "items": {
+        "booking": "Information submitted when booking an appointment through Cal.com",
+        "technical": "Anonymous technical browsing data (IP address, browser, device)"
+      },
+      "footer": "No sensitive data is intentionally collected on the website."
+    },
+    "usage": {
+      "title": "Use of Data",
+      "description": "Collected data may be used to:",
+      "items": {
+        "requests": "Respond to user requests",
+        "booking": "Manage appointments through Cal.com",
+        "security": "Improve website performance and security"
+      },
+      "footer": "Data is neither sold nor used for advertising purposes."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "description": "The website may use technical cookies necessary for the proper functioning of the services provided.",
+      "footer": "No advertising or marketing tracking cookies are currently used."
+    },
+    "security": {
+      "title": "Data Security",
+      "description": "Reasonable measures are implemented to protect personal data against unauthorized access, disclosure, modification, or destruction."
+    },
+    "rights": {
+      "title": "Your Rights",
+      "description": "In accordance with applicable data protection regulations, you notably have the following rights:",
+      "items": {
+        "access": "Right to access your data",
+        "rectification": "Right to rectification",
+        "deletion": "Right to deletion",
+        "opposition": "Right to object"
+      },
+      "contact": "You may exercise these rights by contacting:"
+    },
+    "updated": "Last updated"
+  },
+  "legalNotice": {
+    "metadata": {
+      "title": "Legal Notice | Indian Gourmet",
+      "description": "Legal notice of the Indian Gourmet website published by Netflow."
+    },
+    "badge": "Legal Information",
+    "title": "Legal Notice",
+    "intro": "In accordance with the provisions relating to the publication and operation of websites.",
+    "publisher": {
+      "title": "Website Publisher",
+      "description": "This website <site></site> is published by:",
+      "items": {
+        "company": "Netflow, a web development agency operating under self-employed business status.",
+        "director": "Publication director:",
+        "capital": "Share capital:",
+        "ridet": "RIDET:",
+        "email": "Email:",
+        "location": "Location: New Caledonia"
+      }
+    },
+    "hosting": {
+      "title": "Hosting",
+      "description": "The website is hosted by <host></host>",
+      "country": "United States"
+    },
+    "data": {
+      "title": "Personal Data",
+      "description1": "The website may collect limited data as part of appointment bookings through Cal.com.",
+      "description2": "The information provided is only used for communication with users and is never sold to third parties.",
+      "description3": "In accordance with applicable data protection regulations, you may request access, modification, or deletion of your data by contacting:"
+    },
+    "intellectual": {
+      "title": "Intellectual Property",
+      "description": "All content available on this website (texts, images, graphic elements, visual identity, logo, and structure) is protected by intellectual property laws. Any reproduction, distribution, or use without prior authorization is prohibited."
+    },
+    "updated": "Last updated"
+  },
+  "menuPage": {
+    "legend": "Legend",
+    "vegetarian": "Vegetarian",
+    "glutenFree": "Gluten Free",
+    "spicy": "Spicy",
+    "mediumSpicy": "Medium Spicy",
+    "hotSpicy": "Hot",
+    "taxIncluded": "Taxes included"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "cta": "Back to home"
+  }
+}

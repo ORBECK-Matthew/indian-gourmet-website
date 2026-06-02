@@ -1,9 +1,12 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-import { MapPin, Navigation, Car, Clock } from "lucide-react";
+import { Navigation, Clock } from "lucide-react";
 import { restaurant } from "@/lib/data";
+import { useTranslations } from "next-intl";
+import LeafletMap from "../map/map-client";
+import Link from "next/link";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -18,36 +21,33 @@ const DAY_KEYS = [
 ] as const;
 type DayKey = (typeof DAY_KEYS)[number];
 
-const DAY_LABELS: Record<DayKey, string> = {
-  sunday: "Dimanche",
-  monday: "Lundi",
-  tuesday: "Mardi",
-  wednesday: "Mercredi",
-  thursday: "Jeudi",
-  friday: "Vendredi",
-  saturday: "Samedi",
-};
-
 function getTodayKey(): DayKey {
   return DAY_KEYS[new Date().getDay()];
 }
 
+/** Convertit "HH:MM" en minutes depuis minuit */
+function toMinutes(time: string): number {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
+}
+
+/** Vérifie si l'heure actuelle est dans l'une des plages du jour */
 function isCurrentlyOpen(): boolean {
   const todayKey = getTodayKey();
   const todayHours = restaurant.hours[todayKey];
   if (!todayHours) return false;
 
-  const now = new Date();
-  const [openH, openM] = todayHours.open.split(":").map(Number);
-  const [closeH, closeM] = todayHours.close.split(":").map(Number);
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  return nowMinutes >= openH * 60 + openM && nowMinutes < closeH * 60 + closeM;
+  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
+
+  return todayHours.periods.some(
+    ({ open, close }) =>
+      nowMinutes >= toMinutes(open) && nowMinutes < toMinutes(close),
+  );
 }
 
-function formatCoords(lat: number, lng: number): string {
-  const latDir = lat >= 0 ? "N" : "S";
-  const lngDir = lng >= 0 ? "E" : "O";
-  return `${Math.abs(lat).toFixed(4)}° ${latDir}  ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
+/** Formate les plages d'un jour en chaîne lisible, ex: "11:00–13:30 · 18:00–22:00" */
+function formatPeriods(periods: { open: string; close: string }[]): string {
+  return periods.map(({ open, close }) => `${open}–${close}`).join(" · ");
 }
 
 // ─── Reveal ───────────────────────────────────────────────────────────────────
@@ -65,7 +65,6 @@ function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px 0px" });
-
   const initial =
     direction === "left"
       ? { opacity: 0, x: -32 }
@@ -89,10 +88,12 @@ function Reveal({
 // ─── Hours table ──────────────────────────────────────────────────────────────
 
 function HoursTable() {
+  const t = useTranslations("hoursLocation.hours");
   const todayKey = getTodayKey();
-  const entries = (Object.keys(DAY_LABELS) as DayKey[]).map((key) => ({
+
+  const entries = DAY_KEYS.map((key) => ({
     key,
-    label: DAY_LABELS[key],
+    label: t(`days.${key}`),
     hours: restaurant.hours[key],
     isToday: key === todayKey,
   }));
@@ -101,7 +102,7 @@ function HoursTable() {
     <div
       className="flex flex-col divide-y divide-[var(--brand-border)]"
       role="list"
-      aria-label="Horaires d'ouverture"
+      aria-label={t("ariaLabel")}
     >
       {entries.map(({ key, label, hours, isToday }, i) => (
         <motion.div
@@ -109,7 +110,11 @@ function HoursTable() {
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: 0.5,
+            delay: i * 0.06,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           role="listitem"
           className={`flex items-center justify-between py-3.5 px-4 -mx-4 rounded-[var(--brand-radius-card)] transition-colors duration-200 ${
             isToday
@@ -118,10 +123,13 @@ function HoursTable() {
           }`}
           aria-current={isToday ? "date" : undefined}
         >
+          {/* Jour */}
           <div className="flex items-center gap-3">
-            {/* Today indicator dot */}
             {isToday && (
-              <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
+              <span
+                className="relative flex h-1.5 w-1.5 shrink-0"
+                aria-hidden="true"
+              >
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--brand-primary)] opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--brand-primary)]" />
               </span>
@@ -138,117 +146,166 @@ function HoursTable() {
               {label}
             </span>
           </div>
-          <span
-            className={`text-sm tabular-nums ${
-              isToday
-                ? "text-[var(--brand-primary)] font-semibold"
-                : hours
-                  ? "text-[var(--brand-text)]/55"
-                  : "text-[var(--brand-text-muted)] italic text-xs"
-            }`}
-          >
-            {hours ? `${hours.open} – ${hours.close}` : "Fermé"}
-          </span>
+
+          {/* Plages horaires */}
+          <div className="flex flex-col items-end gap-0.5">
+            {hours ? (
+              hours.periods.map(({ open, close }, idx) => (
+                <span
+                  key={idx}
+                  className={`text-sm tabular-nums ${
+                    isToday
+                      ? "text-[var(--brand-primary)] font-semibold"
+                      : "text-[var(--brand-text)]/55"
+                  }`}
+                >
+                  {open}–{close}
+                </span>
+              ))
+            ) : (
+              <span className="text-[var(--brand-text-muted)] italic text-xs">
+                {t("closed")}
+              </span>
+            )}
+          </div>
         </motion.div>
       ))}
     </div>
   );
 }
 
+// ─── Hours Strip (ReservationSection) ────────────────────────────────────────
+// Remplace le HoursStrip de reservation.tsx
+
+function HoursStrip() {
+  const t = useTranslations("reservation.hours");
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
+  const todayKey = getTodayKey();
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 16 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      className="border-t border-[var(--brand-border)] px-8 md:px-16 py-6"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-wrap items-start gap-x-1 gap-y-3">
+          <div className="flex items-center gap-2 mr-5 shrink-0 mt-1">
+            <Clock
+              size={11}
+              className="text-[var(--brand-primary)]"
+              aria-hidden
+            />
+            <span className="text-[var(--brand-primary)] text-[9px] font-semibold tracking-[0.3em] uppercase">
+              {t("label")}
+            </span>
+          </div>
+
+          <dl className="flex flex-wrap gap-2" aria-label={t("ariaLabel")}>
+            {(
+              [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday",
+              ] as const
+            ).map((key, i, arr) => {
+              const hours = restaurant.hours[key];
+              const isToday = key === todayKey;
+              return (
+                <div key={key} className="flex items-start gap-1">
+                  <div
+                    className={`flex items-start gap-1.5 px-3 py-1.5 rounded-[var(--brand-radius-btn)] text-[10px]
+                      transition-colors duration-200
+                      ${
+                        isToday
+                          ? "bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/35"
+                          : "bg-[var(--brand-text)]/[0.04] border border-[var(--brand-border)]"
+                      }`}
+                    aria-current={isToday ? "date" : undefined}
+                  >
+                    {isToday && (
+                      <span
+                        className="w-1 h-1 rounded-full bg-[var(--brand-primary)] shrink-0 mt-[3px]"
+                        aria-hidden
+                      />
+                    )}
+                    <dt
+                      className={`font-medium ${isToday ? "text-[var(--brand-primary)]" : "text-[var(--brand-text-muted)]"}`}
+                    >
+                      {t(`days.${key}`)}
+                    </dt>
+                    <dd
+                      className={`tabular-nums ${
+                        isToday
+                          ? "text-[var(--brand-primary)]/80"
+                          : hours
+                            ? "text-[var(--brand-text)]/50"
+                            : "text-[var(--brand-text-muted)] italic"
+                      }`}
+                    >
+                      {hours ? formatPeriods(hours.periods) : t("closed")}
+                    </dd>
+                  </div>
+                  {i < arr.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="text-[var(--brand-border)] text-xs mx-0.5 hidden sm:inline mt-1"
+                    >
+                      ·
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </dl>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 // ─── Location card ────────────────────────────────────────────────────────────
 
-function LocationCard() {
+export function LocationCard() {
+  const t = useTranslations("hoursLocation.location");
   const { location, contact } = restaurant;
-  const coords = formatCoords(location.coordinates.lat, location.coordinates.lng);
 
   return (
     <div className="relative flex flex-col h-full min-h-[480px]">
-      {/* Map placeholder */}
-      <div className="relative flex-1 rounded-[var(--brand-radius-card)] overflow-hidden bg-[var(--brand-surface)] border border-[var(--brand-border)] min-h-[280px]">
-        {/* Simulated map grid lines */}
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full opacity-[0.08]"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-
-        {/* Radial glow at pin location */}
-        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-          <div
-            className="w-64 h-64 rounded-full opacity-20"
-            style={{ background: `radial-gradient(circle, var(--brand-primary), transparent 70%)` }}
-          />
-        </div>
-
-        {/* Concentric rings */}
-        {[80, 140, 200].map((size) => (
-          <div
-            key={size}
-            aria-hidden="true"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--brand-primary)]/20"
-            style={{ width: size, height: size }}
-          />
-        ))}
-
-        {/* Pin */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full" aria-hidden="true">
-          <div className="relative flex flex-col items-center">
-            <div className="w-10 h-10 rounded-full bg-[var(--brand-primary)] flex items-center justify-center shadow-lg shadow-[var(--brand-shadow-primary)]">
-              <MapPin size={16} className="text-[var(--brand-primary-fg)]" strokeWidth={2.5} />
-            </div>
-            <div className="w-0.5 h-4 bg-[var(--brand-primary)]/60" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[var(--brand-primary)]/40" />
-          </div>
-        </div>
-
-        {/* Coordinates badge — top left */}
-        <div className="absolute top-4 left-4 bg-[var(--brand-secondary)]/70 backdrop-blur-sm border border-[var(--brand-border)] rounded-[var(--brand-radius-card)] px-3 py-1.5">
-          <p className="font-mono text-[10px] text-[var(--brand-text-muted)] tracking-wider">
-            {coords}
-          </p>
-        </div>
-
-        {/* Neighborhood badge — top right */}
-        <div className="absolute top-4 right-4 bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/30 rounded-[var(--brand-radius-btn)] px-3 py-1">
-          <p className="text-[10px] text-[var(--brand-primary)] font-semibold tracking-widest uppercase">
-            {location.neighborhood}
-          </p>
-        </div>
+      <div className="relative flex-1 z-1 rounded-[var(--brand-radius-card)] overflow-hidden border border-[var(--brand-border)] min-h-[280px]">
+        <LeafletMap
+          lat={location.coordinates.lat}
+          lng={location.coordinates.lng}
+          name={restaurant.meta.name}
+          address={contact.address}
+        />
       </div>
 
-      {/* Info panel below map */}
       <div className="mt-5 flex flex-col gap-4">
-        <div>
-          <p className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-xl font-medium leading-snug">
-            {contact.address}
-          </p>
-        </div>
-
-        <div className="flex items-start gap-2 text-[var(--brand-text-muted)]">
-          <Car size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
-          <p className="text-xs leading-relaxed">{location.parkingNote}</p>
-        </div>
+        <p className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-xl font-medium leading-snug">
+          {contact.address}
+        </p>
 
         <a
-          href={location.mapsUrl}
+          href={restaurant.location.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2.5 w-fit bg-[var(--brand-text)]/5 hover:bg-[var(--brand-primary)]/15 border border-[var(--brand-border)] hover:border-[var(--brand-primary)]/40 text-[var(--brand-text)] hover:text-[var(--brand-primary)] text-sm font-medium tracking-wide px-5 py-2.5 rounded-[var(--brand-radius-btn)] transition-all duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] group"
-          aria-label="Ouvrir l'itinéraire dans Google Maps"
+          aria-label={t("directionsLabel")}
         >
           <Navigation
             size={13}
             className="transition-transform duration-200 group-hover:-rotate-12"
             aria-hidden="true"
           />
-          Obtenir l&apos;itinéraire
+          {t("directions")}
         </a>
       </div>
     </div>
@@ -258,11 +315,9 @@ function LocationCard() {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function HoursLocationSection() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(isCurrentlyOpen());
-  }, []);
+  const t = useTranslations("hoursLocation");
+  const tHours = useTranslations("hoursLocation.hours");
+  const [open] = useState(isCurrentlyOpen());
 
   return (
     <section
@@ -270,7 +325,7 @@ export default function HoursLocationSection() {
       aria-labelledby="hours-location-heading"
       className="relative bg-[var(--brand-surface)] overflow-hidden py-28 md:py-40"
     >
-      {/* Subtle noise texture */}
+      {/* Noise texture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.025]"
@@ -281,7 +336,6 @@ export default function HoursLocationSection() {
         }}
       />
 
-      {/* City watermark */}
       <span
         aria-hidden="true"
         className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-[family-name:var(--brand-font-heading)] font-bold whitespace-nowrap text-[var(--brand-text)]"
@@ -295,13 +349,15 @@ export default function HoursLocationSection() {
       </span>
 
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-        {/* Section header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
           <div>
             <Reveal className="flex items-center gap-4 mb-6">
-              <div className="w-8 h-px bg-[var(--brand-primary)]" aria-hidden="true" />
+              <div
+                className="w-8 h-px bg-[var(--brand-primary)]"
+                aria-hidden="true"
+              />
               <span className="text-[var(--brand-primary)] text-xs font-semibold tracking-[0.3em] uppercase">
-                Horaires & Accès
+                {t("label")}
               </span>
             </Reveal>
 
@@ -310,15 +366,15 @@ export default function HoursLocationSection() {
                 id="hours-location-heading"
                 className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] tracking-tight"
               >
-                Nous trouver,{" "}
+                {t("heading1")}{" "}
                 <em className="not-italic text-[var(--brand-primary)]">
-                  nous rejoindre.
+                  {t("headingAccent")}
                 </em>
               </h2>
             </Reveal>
           </div>
 
-          {/* Live open/closed status — conservé tel quel, sémantique métier */}
+          {/* Live open/closed status */}
           <Reveal delay={0.12} className="shrink-0">
             <div
               className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[var(--brand-radius-btn)] border text-sm font-medium ${
@@ -328,59 +384,54 @@ export default function HoursLocationSection() {
               }`}
               role="status"
               aria-live="polite"
-              aria-label={open ? "Restaurant actuellement ouvert" : "Restaurant actuellement fermé"}
+              aria-label={
+                open ? t("status.openLabel") : t("status.closedLabel")
+              }
             >
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span
-                  className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                    open ? "bg-emerald-400" : "bg-red-400"
-                  }`}
+                  className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${open ? "bg-emerald-400" : "bg-red-400"}`}
                 />
                 <span
-                  className={`relative inline-flex rounded-full h-2 w-2 ${
-                    open ? "bg-emerald-400" : "bg-red-400"
-                  }`}
+                  className={`relative inline-flex rounded-full h-2 w-2 ${open ? "bg-emerald-400" : "bg-red-400"}`}
                 />
               </span>
-              {open ? "Ouvert maintenant" : "Fermé actuellement"}
+              {open ? t("status.open") : t("status.closed")}
             </div>
           </Reveal>
         </div>
 
-        {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-
           {/* Left — Hours */}
           <Reveal direction="left" delay={0.05}>
             <div>
               <div className="flex items-center gap-2 mb-6">
-                <Clock size={13} className="text-[var(--brand-primary)]" aria-hidden="true" />
+                <Clock
+                  size={13}
+                  className="text-[var(--brand-primary)]"
+                  aria-hidden="true"
+                />
                 <span className="text-[var(--brand-primary)] text-[10px] font-semibold tracking-[0.3em] uppercase">
-                  Heures d&apos;ouverture
+                  {tHours("title")}
                 </span>
               </div>
+
               <HoursTable />
 
-              {/* Separator + note */}
               <div className="mt-8 pt-6 border-t border-[var(--brand-border)]">
                 <p className="text-[var(--brand-text-muted)] text-xs leading-relaxed">
-                  Les horaires peuvent varier lors des jours fériés et événements
-                  spéciaux. Nous vous recommandons de réserver à l&apos;avance.
+                  {tHours("note")}
                 </p>
-                <a
-                  href="#reservation"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.querySelector("#reservation")?.scrollIntoView({ behavior: "smooth" });
-                  }}
+                <Link
+                  href="/#reservation"
                   className="inline-flex items-center gap-3 mt-5 text-[var(--brand-primary)] text-sm font-semibold tracking-[0.2em] uppercase group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] rounded-[var(--brand-radius-card)]"
                 >
-                  Réserver une table
+                  {tHours("cta")}
                   <span
                     aria-hidden="true"
                     className="block w-8 h-px bg-[var(--brand-primary)] transition-all duration-300 group-hover:w-14"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </Reveal>

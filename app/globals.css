@@ -6,36 +6,42 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ============================================
-   🎨 BRAND TOKENS — Modifier ici pour changer
-   le branding complet du site
-   ============================================ */
 :root {
   /* — Couleurs principales — */
-  --brand-primary: oklch(0.78 0.18 85);      /* Or/Ambre → CTA, accents */
-  --brand-primary-hover: oklch(0.72 0.18 85);
-  --brand-primary-fg: oklch(0.1 0 0);        /* Texte sur fond primary */
+  --brand-primary: oklch(0.68 0.17 32);
+  --brand-primary-hover: oklch(0.62 0.17 32);
+  --brand-primary-fg: oklch(0.98 0.01 85);
 
-  --brand-secondary: oklch(0.18 0.01 250);   /* Fond sombre (navbar, sections) */
-  --brand-surface: oklch(0.12 0.01 250);     /* Fond principal de page */
-  --brand-surface-alt: oklch(0.22 0.01 250); /* Cards, sections alternées */
+  --brand-secondary: oklch(0.28 0.03 18);
+  --brand-surface: oklch(0.17 0.02 18);
+  --brand-surface-alt: oklch(0.23 0.03 22);
 
   /* — Typographie — */
-  --brand-text: oklch(0.96 0 0);             /* Texte principal */
-  --brand-text-muted: oklch(0.65 0 0);       /* Texte secondaire */
-  --brand-text-accent: var(--brand-primary); /* Titres mis en valeur */
+  --brand-text: oklch(0.96 0.01 85);
+  --brand-text-muted: oklch(0.72 0.02 45);
+  --brand-text-accent: oklch(0.76 0.12 78);
 
   /* — Bordures & effets — */
-  --brand-border: oklch(1 0 0 / 10%);
-  --brand-shadow-primary: oklch(0.78 0.18 85 / 30%); /* Glow sur boutons */
+  --brand-border: oklch(0.42 0.03 28 / 18%);
+  --brand-shadow-primary: oklch(0.38 0.12 28 / 35%);
 
   /* — Typographies — */
   --brand-font-heading: var(--font-playfair), "Georgia", serif;
   --brand-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* — Rayon des bordures — */
-  --brand-radius-btn: 9999px;   /* Boutons → pill par défaut */
+  --brand-radius-btn: 9999px;
   --brand-radius-card: 1rem;
+
+  /* — MENU — */
+  --menu-font-heading: var(--font-playfair), "Georgia", serif;
+  --menu-bg: #fdfaf6;
+  --menu-surface: #ffffff;
+  --menu-accent: #8b1a1a;
+  --menu-accent-light: #c0392b;
+  --menu-text: #1a1008;
+  --menu-text-muted: #6b5a45;
+  --menu-border: #e8ddd0;
 }
 
 @custom-variant dark (&:is(.dark *));

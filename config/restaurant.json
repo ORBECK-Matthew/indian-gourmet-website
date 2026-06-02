@@ -10,7 +10,8 @@
   "contact": {
     "phone": "28.42.21",
     "phoneBtn": "+687284221",
-    "address": "37 rue de Verdun - Centre ville Nouméa, 98800, Nouvelle-Calédonie"
+    "address": "37 rue de Verdun - Centre ville Nouméa, 98800, Nouvelle-Calédonie",
+    "city": "Nouméa"
   },
   "hours": {
     "monday": {

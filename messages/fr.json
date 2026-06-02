@@ -268,14 +268,14 @@
   "privacyPolicy": {
     "metadata": {
       "title": "Politique de confidentialité | Indian Gourmet",
-      "description": "Politique de confidentialité du site Indian Gourmet édité par Netflow."
+      "description": "Politique de confidentialité du site Indian Gourmet édité par DigiOnly."
     },
     "badge": "RGPD & confidentialité",
     "title": "Politique de confidentialité",
     "intro": "Cette politique explique quelles données peuvent être collectées lors de l’utilisation du site indian-gourmet.nc ainsi que leur utilisation.",
     "controller": {
       "title": "Responsable du traitement",
-      "description": "Le site indian-gourmet.nc est exploité par Netflow, agence de développement web exploitée par Matthew ORBECK en Nouvelle-Calédonie.",
+      "description": "Le site indian-gourmet.nc est exploité par DigiOnly, agence de développement web exploitée par Matthew ORBECK en Nouvelle-Calédonie.",
       "contactText": "Pour toute question relative aux données personnelles, vous pouvez contacter :"
     },
     "data": {
@@ -322,7 +322,7 @@
   "legalNotice": {
     "metadata": {
       "title": "Mentions légales | Indian Gourmet",
-      "description": "Mentions légales du site Indian Gourmet édité par Netflow."
+      "description": "Mentions légales du site Indian Gourmet édité par DigiOnly."
     },
     "badge": "Informations légales",
     "title": "Mentions légales",
@@ -331,7 +331,7 @@
       "title": "Éditeur du site",
       "description": "Le présent site internet <site></site> est édité par :",
       "items": {
-        "company": "Netflow, agence de développement web exploitée sous le statut de patente.",
+        "company": "DigiOnly, agence de développement web exploitée sous le statut de patente.",
         "director": "Responsable de publication :",
         "capital": "Capital social :",
         "ridet": "RIDET :",

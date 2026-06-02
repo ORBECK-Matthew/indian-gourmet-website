@@ -268,14 +268,14 @@
   "privacyPolicy": {
     "metadata": {
       "title": "Privacy Policy | Indian Gourmet",
-      "description": "Privacy policy of the Indian Gourmet website published by Netflow."
+      "description": "Privacy policy of the Indian Gourmet website published by DigiOnly."
     },
     "badge": "GDPR & Privacy",
     "title": "Privacy Policy",
     "intro": "This policy explains what data may be collected while using indian-gourmet.nc and how it is used.",
     "controller": {
       "title": "Data Controller",
-      "description": "The indian-gourmet.nc website is operated by Netflow, a web development agency operated by Matthew ORBECK in New Caledonia.",
+      "description": "The indian-gourmet.nc website is operated by DigiOnly, a web development agency operated by Matthew ORBECK in New Caledonia.",
       "contactText": "For any questions regarding personal data, you may contact:"
     },
     "data": {
@@ -322,7 +322,7 @@
   "legalNotice": {
     "metadata": {
       "title": "Legal Notice | Indian Gourmet",
-      "description": "Legal notice of the Indian Gourmet website published by Netflow."
+      "description": "Legal notice of the Indian Gourmet website published by DigiOnly."
     },
     "badge": "Legal Information",
     "title": "Legal Notice",
@@ -331,7 +331,7 @@
       "title": "Website Publisher",
       "description": "This website <site></site> is published by:",
       "items": {
-        "company": "Netflow, a web development agency operating under self-employed business status.",
+        "company": "DigiOnly, a web development agency operating under self-employed business status.",
         "director": "Publication director:",
         "capital": "Share capital:",
         "ridet": "RIDET:",

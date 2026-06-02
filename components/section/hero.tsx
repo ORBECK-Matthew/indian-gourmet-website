@@ -14,7 +14,7 @@ import {
   gradientFade,
 } from "@/lib/animations";
 import { scrollTo } from "@/lib/scroll";
-import { getTodayHours, getCityFromAddress } from "@/lib/restaurant";
+import { getTodayHours } from "@/lib/restaurant";
 
 export default function Hero() {
   const t = useTranslations("hero");
@@ -31,8 +31,8 @@ export default function Hero() {
 
   const heroImage = restaurant.gallery[0]?.src ?? "/images/hero.jpg";
   const heroImageAlt = restaurant.gallery[0]?.alt ?? `${restaurant.meta.name}`;
-  const todayHours = getTodayHours(t("closedToday")); // ← label traduit
-  const city = getCityFromAddress(restaurant.contact.address);
+  const todayHours = getTodayHours(t("closedToday"));
+  const city = restaurant.contact.city;
 
   const badges = [
     {

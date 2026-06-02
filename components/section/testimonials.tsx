@@ -5,7 +5,7 @@ import { motion, useInView, AnimatePresence } from "motion/react";
 import { restaurant } from "@/lib/data";
 import { useTranslations } from "next-intl";
 import type { Testimonial } from "@/lib/types";
-import Link from "next/link";
+import { scrollTo } from "@/lib/scroll";
 
 // ─── Star rating ──────────────────────────────────────────────────────────────
 
@@ -331,16 +331,18 @@ export default function TestimonialsSection() {
           <p className="text-[var(--brand-text-muted)] text-xs tracking-wide">
             {t("note")}
           </p>
-          <Link
-            href="/#reservation"
-            className="inline-flex items-center gap-3 text-[var(--brand-primary)] text-sm font-semibold tracking-[0.2em] uppercase group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] rounded-[var(--brand-radius-card)]"
+          <button
+            onClick={() => {
+              scrollTo("reservation");
+            }}
+            className="inline-flex items-center gap-3 text-[var(--brand-primary)] text-sm font-semibold tracking-[0.2em] uppercase group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] rounded-[var(--brand-radius-card)] cursor-pointer"
           >
             {t("cta")}
             <span
               aria-hidden="true"
               className="block w-8 h-px bg-[var(--brand-primary)] transition-all duration-300 group-hover:w-14"
             />
-          </Link>
+          </button>
         </Reveal>
       </div>
     </section>

@@ -5,7 +5,7 @@ import {
   GlutenFreeIcon,
   SpicyIcon,
 } from "@/components/menu/menuIcons";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { getLocale, getTranslations } from "next-intl/server";
 import { restaurant } from "@/lib/data";
 import { menus } from "@/lib/menu";

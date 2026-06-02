@@ -16,32 +16,8 @@ import {
 //   CalTab dans tabs[] et dans le rendu conditionnel de BookingCard.
 import { restaurant } from "@/lib/data";
 import { useTranslations } from "next-intl";
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-const DAY_KEYS = [
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-  "sunday",
-] as const;
-
-function getTodayKey(): string {
-  const keys = [
-    "sunday",
-    "monday",
-    "tuesday",
-    "wednesday",
-    "thursday",
-    "friday",
-    "saturday",
-  ];
-  return keys[new Date().getDay()];
-}
-
+import { DAY_KEYS, getDayPeriods, getTodayKey } from "@/lib/restaurant/hours";
+import { DayHours } from "@/lib/types";
 // ─── Reveal wrapper ───────────────────────────────────────────────────────────
 
 function Reveal({
@@ -110,8 +86,6 @@ function Reveal({
 
 // ─── Messenger Tab ────────────────────────────────────────────────────────────
 
-const FB_PAGE_URL = "https://m.me/IndianGourmetNC"; // ← adapter si besoin
-
 function MessengerTab() {
   const t = useTranslations("reservation.messenger");
 
@@ -160,7 +134,7 @@ function MessengerTab() {
       />
 
       <motion.a
-        href={FB_PAGE_URL}
+        href={restaurant.social.facebook}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("ctaLabel")}
@@ -405,18 +379,21 @@ function HoursStrip() {
 
           <dl className="flex flex-wrap gap-2" aria-label={t("ariaLabel")}>
             {DAY_KEYS.map((key, i) => {
-              const hours = restaurant.hours[key];
+              const hours = restaurant.hours[key] as DayHours | null;
               const isToday = key === todayKey;
+              const periodsLabel = getDayPeriods(hours, t("closed"));
+              const isOpen = hours !== null;
+
               return (
                 <div key={key} className="flex items-center gap-1">
                   <div
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--brand-radius-btn)] text-[10px]
-                      transition-colors duration-200
-                      ${
-                        isToday
-                          ? "bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/35"
-                          : "bg-[var(--brand-text)]/[0.04] border border-[var(--brand-border)]"
-                      }`}
+            transition-colors duration-200
+            ${
+              isToday
+                ? "bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/35"
+                : "bg-[var(--brand-text)]/[0.04] border border-[var(--brand-border)]"
+            }`}
                     aria-current={isToday ? "date" : undefined}
                   >
                     {isToday && (
@@ -434,14 +411,15 @@ function HoursStrip() {
                       className={`tabular-nums ${
                         isToday
                           ? "text-[var(--brand-primary)]/80"
-                          : hours
+                          : isOpen
                             ? "text-[var(--brand-text)]/50"
                             : "text-[var(--brand-text-muted)] italic"
                       }`}
                     >
-                      {hours ? `${hours.open}–${hours.close}` : t("closed")}
+                      {periodsLabel}
                     </dd>
                   </div>
+
                   {i < DAY_KEYS.length - 1 && (
                     <span
                       aria-hidden

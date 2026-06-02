@@ -206,3 +206,42 @@ html {
 .font-playfair {
   font-family: var(--font-family-playfair);
 }
+
+/* Slide horizontal — page entrante vient de la droite */
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out-to-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: 280ms cubic-bezier(0.4, 0, 0.2, 1) both slide-out-to-left;
+}
+
+::view-transition-new(root) {
+  animation: 280ms cubic-bezier(0.4, 0, 0.2, 1) both slide-in-from-right;
+}
+
+/* Respect du paramètre d'accessibilité "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

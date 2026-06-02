@@ -39,6 +39,7 @@ export interface RestaurantContact {
   phone: string;
   phoneBtn: string;
   address: string;
+  city: string;
 }
 
 export interface RestaurantHours {

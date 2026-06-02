@@ -8,8 +8,9 @@ import { MobileNav } from "./mobile-nav";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
-import { usePathname, Link } from "@/i18n/navigation"; // ← typé i18n, remplace next/link et next/navigation
+import { usePathname } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./language-switcher";
+import { SmartLink } from "@/components/shared/smart-link";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -53,7 +54,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between gap-6">
         {/* Logo */}
-        <Link
+        <SmartLink
           href="/#hero"
           className="hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-sm"
           aria-label={`${restaurant.meta.name} — ${locale === "fr" ? "Retour à l'accueil" : "Back to home"}`}
@@ -65,7 +66,7 @@ export default function Navbar() {
             height={120}
             priority
           />
-        </Link>
+        </SmartLink>
 
         {/* Desktop Nav */}
         <nav
@@ -75,25 +76,25 @@ export default function Navbar() {
           }
         >
           {NAV_LINKS.map((link) => (
-            <Link
+            <SmartLink
               key={link.href}
               href={link.href}
               className="text-[var(--brand-text)] hover:text-[var(--brand-text-muted)] text-sm font-medium tracking-wider uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:rounded-sm"
             >
               {link.label}
-            </Link>
+            </SmartLink>
           ))}
 
           <LanguageSwitcher />
 
           {/* CTA */}
-          <Link
+          <SmartLink
             href="/#reservation"
             className="inline-flex items-center gap-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-primary-fg)] text-sm font-semibold tracking-wider uppercase px-5 py-2.5 rounded-[var(--brand-radius-btn)] transition-all duration-200 hover:shadow-[0_4px_24px_var(--brand-shadow-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-secondary)]"
             aria-label={t("reserveBtn")}
           >
             {t("reserveBtn")}
-          </Link>
+          </SmartLink>
         </nav>
 
         {/* Mobile: phone + hamburger */}

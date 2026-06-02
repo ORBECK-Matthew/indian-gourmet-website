@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useInView, AnimatePresence } from "motion/react";
 import { restaurant } from "@/lib/data";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link } from "next-view-transitions";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 

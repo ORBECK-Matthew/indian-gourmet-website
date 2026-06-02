@@ -5,6 +5,9 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { createPortal } from "react-dom";
 import { restaurant } from "@/lib/data";
+import { usePathname } from "@/i18n/navigation";
+import { useLocale } from "next-intl";
+import { useTransitionRouter } from "next-view-transitions";
 
 interface NavLink {
   label: string;
@@ -18,6 +21,10 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
+  const pathname = usePathname();
+  const router = useTransitionRouter();
+  const locale = useLocale();
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -27,9 +34,21 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
 
   const handleLinkClick = (href: string) => {
     onOpenChange(false);
-    setTimeout(() => {
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    }, 300);
+    const isAnchorLink = href.startsWith("/#");
+    const anchor = href.slice(1);
+
+    if (!isAnchorLink) {
+      router.push(href);
+      return;
+    }
+
+    if (pathname === "/") {
+      setTimeout(() => {
+        document.querySelector(anchor)?.scrollIntoView({ behavior: "smooth" });
+      }, 300); // laisse le menu se fermer avant de scroller
+    } else {
+      router.push(`/${locale}${anchor}`);
+    }
   };
 
   const overlay = (
@@ -54,9 +73,9 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
           {/* Nav links */}
           <nav className="flex flex-col items-center gap-6">
             {links.map((link, i) => (
-              <motion.a
+              <motion.button
                 key={link.href}
-                href={link.href}
+                onClick={() => handleLinkClick(link.href)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
@@ -67,7 +86,7 @@ export function MobileNav({ links, open, onOpenChange }: MobileNavProps) {
                 className="font-[family-name:var(--brand-font-heading)] text-[var(--brand-text)] text-4xl hover:text-[var(--brand-primary)] transition-colors duration-200 focus-visible:outline-none focus-visible:text-[var(--brand-primary)]"
               >
                 {link.label}
-              </motion.a>
+              </motion.button>
             ))}
           </nav>
 

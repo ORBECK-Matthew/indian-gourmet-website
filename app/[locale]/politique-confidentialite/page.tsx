@@ -56,14 +56,14 @@ export default function PolitiqueConfidentialitePage() {
 
               <div className="rounded-2xl border border-[var(--brand-border)] bg-[var(--brand-surface)] p-5">
                 <p className="text-[var(--brand-text)]">
-                  Matthew ORBECK — Netflow
+                  Matthew ORBECK — DigiOnly
                 </p>
 
                 <a
-                  href="mailto:netflow@gmail.com"
+                  href="mailto:digionlync@gmail.com"
                   className="mt-2 inline-flex text-[var(--brand-text-accent)] transition-colors hover:text-[var(--brand-primary)]"
                 >
-                  netflow@gmail.com
+                  digionlync@gmail.com
                 </a>
               </div>
             </div>
@@ -174,10 +174,10 @@ export default function PolitiqueConfidentialitePage() {
               <p>{t("rights.contact")}</p>
 
               <a
-                href="mailto:netflow@gmail.com"
+                href="mailto:digionlync@gmail.com"
                 className="inline-flex rounded-full border border-[var(--brand-border)] bg-[var(--brand-surface)] px-5 py-2 text-sm text-[var(--brand-text)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
               >
-                netflow@gmail.com
+                digionlync@gmail.com
               </a>
             </div>
           </section>

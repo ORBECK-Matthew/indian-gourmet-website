@@ -6,7 +6,7 @@ import { Navigation, Clock } from "lucide-react";
 import { restaurant } from "@/lib/data";
 import { useTranslations } from "next-intl";
 import LeafletMap from "../map/map-client";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import {
   DAY_KEYS,
   getTodayKey,
@@ -135,103 +135,6 @@ function HoursTable() {
         </motion.div>
       ))}
     </div>
-  );
-}
-
-// ─── Hours Strip (ReservationSection) ────────────────────────────────────────
-// Remplace le HoursStrip de reservation.tsx
-
-function HoursStrip() {
-  const t = useTranslations("reservation.hours");
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
-  const todayKey = getTodayKey();
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="border-t border-[var(--brand-border)] px-8 md:px-16 py-6"
-    >
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-wrap items-start gap-x-1 gap-y-3">
-          <div className="flex items-center gap-2 mr-5 shrink-0 mt-1">
-            <Clock
-              size={11}
-              className="text-[var(--brand-primary)]"
-              aria-hidden
-            />
-            <span className="text-[var(--brand-primary)] text-[9px] font-semibold tracking-[0.3em] uppercase">
-              {t("label")}
-            </span>
-          </div>
-
-          <dl className="flex flex-wrap gap-2" aria-label={t("ariaLabel")}>
-            {(
-              [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday",
-                "saturday",
-                "sunday",
-              ] as const
-            ).map((key, i, arr) => {
-              const hours = restaurant.hours[key];
-              const isToday = key === todayKey;
-              return (
-                <div key={key} className="flex items-start gap-1">
-                  <div
-                    className={`flex items-start gap-1.5 px-3 py-1.5 rounded-[var(--brand-radius-btn)] text-[10px]
-                      transition-colors duration-200
-                      ${
-                        isToday
-                          ? "bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/35"
-                          : "bg-[var(--brand-text)]/[0.04] border border-[var(--brand-border)]"
-                      }`}
-                    aria-current={isToday ? "date" : undefined}
-                  >
-                    {isToday && (
-                      <span
-                        className="w-1 h-1 rounded-full bg-[var(--brand-primary)] shrink-0 mt-[3px]"
-                        aria-hidden
-                      />
-                    )}
-                    <dt
-                      className={`font-medium ${isToday ? "text-[var(--brand-primary)]" : "text-[var(--brand-text-muted)]"}`}
-                    >
-                      {t(`days.${key}`)}
-                    </dt>
-                    <dd
-                      className={`tabular-nums ${
-                        isToday
-                          ? "text-[var(--brand-primary)]/80"
-                          : hours
-                            ? "text-[var(--brand-text)]/50"
-                            : "text-[var(--brand-text-muted)] italic"
-                      }`}
-                    >
-                      {hours ? formatPeriods(hours.periods) : t("closed")}
-                    </dd>
-                  </div>
-                  {i < arr.length - 1 && (
-                    <span
-                      aria-hidden
-                      className="text-[var(--brand-border)] text-xs mx-0.5 hidden sm:inline mt-1"
-                    >
-                      ·
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </dl>
-        </div>
-      </div>
-    </motion.div>
   );
 }
 

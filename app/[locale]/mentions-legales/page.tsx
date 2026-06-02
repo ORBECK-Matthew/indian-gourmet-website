@@ -83,10 +83,10 @@ export default function MentionsLegalesPage() {
                 <li>
                   {t("publisher.items.email")}{" "}
                   <a
-                    href="mailto:netflow@gmail.com"
+                    href="mailto:digionlync@gmail.com"
                     className="transition-colors hover:text-[var(--brand-primary)]"
                   >
-                    netflow@gmail.com
+                    digionlync@gmail.com
                   </a>
                 </li>
 
@@ -155,10 +155,10 @@ export default function MentionsLegalesPage() {
               <p>{t("data.description3")}</p>
 
               <a
-                href="mailto:netflow@gmail.com"
+                href="mailto:digionlync@gmail.com"
                 className="inline-flex rounded-full border border-[var(--brand-border)] bg-[var(--brand-surface)] px-5 py-2 text-sm text-[var(--brand-text)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
               >
-                netflow@gmail.com
+                digionlync@gmail.com
               </a>
             </div>
           </section>

@@ -78,7 +78,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] text-sm font-medium tracking-wider uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:rounded-sm"
+              className="text-[var(--brand-text)] hover:text-[var(--brand-text-muted)] text-sm font-medium tracking-wider uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:rounded-sm"
             >
               {link.label}
             </Link>

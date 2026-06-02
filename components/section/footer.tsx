@@ -3,59 +3,20 @@
 import { restaurant } from "@/lib/data";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { currentYear, DAY_KEYS } from "@/lib/constants";
+import { currentYear } from "@/lib/constants";
 import type { DayKey } from "@/lib/constants";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
-import { DayHours } from "@/lib/types";
+import { compressHours } from "@/lib/restaurant/hours";
 
 export const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   instagram: <FaInstagram size={16} aria-hidden="true" />,
   facebook: <FaFacebook size={16} aria-hidden="true" />,
 };
 
-function formatPeriods(day: DayHours, closedLabel: string): string {
-  if (!day) return closedLabel;
-  return day.periods.map((p) => `${p.open}–${p.close}`).join(" · ");
-}
-
-// ─── compressHours reçoit les labels traduits en paramètre ────────────────────
-
-function compressHours(dayShort: Record<DayKey, string>, closedLabel: string) {
-  const entries = DAY_KEYS.map((key) => ({
-    key,
-    short: dayShort[key],
-    hours: restaurant.hours[key] as DayHours,
-  }));
-
-  const groups: { label: string; value: string }[] = [];
-  let i = 0;
-  while (i < entries.length) {
-    const current = entries[i];
-    let j = i + 1;
-    while (
-      j < entries.length &&
-      JSON.stringify(entries[j].hours) === JSON.stringify(current.hours)
-    ) {
-      j++;
-    }
-    const label =
-      j - i > 1 ? `${current.short} – ${entries[j - 1].short}` : current.short;
-    groups.push({
-      label,
-      value: formatPeriods(current.hours, closedLabel),
-    });
-    i = j;
-  }
-  return groups;
-}
-
-// ─── Component ────────────────────────────────────────────────────────────────
-
 export default function Footer() {
   const t = useTranslations("footer");
   const { meta, contact, social } = restaurant;
 
-  // Labels des jours traduits, passés à compressHours
   const dayShort = {
     sunday: t("hours.days.sunday"),
     monday: t("hours.days.monday"),

@@ -7,48 +7,12 @@ import { restaurant } from "@/lib/data";
 import { useTranslations } from "next-intl";
 import LeafletMap from "../map/map-client";
 import Link from "next/link";
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-const DAY_KEYS = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-] as const;
-type DayKey = (typeof DAY_KEYS)[number];
-
-function getTodayKey(): DayKey {
-  return DAY_KEYS[new Date().getDay()];
-}
-
-/** Convertit "HH:MM" en minutes depuis minuit */
-function toMinutes(time: string): number {
-  const [h, m] = time.split(":").map(Number);
-  return h * 60 + m;
-}
-
-/** Vérifie si l'heure actuelle est dans l'une des plages du jour */
-function isCurrentlyOpen(): boolean {
-  const todayKey = getTodayKey();
-  const todayHours = restaurant.hours[todayKey];
-  if (!todayHours) return false;
-
-  const nowMinutes = new Date().getHours() * 60 + new Date().getMinutes();
-
-  return todayHours.periods.some(
-    ({ open, close }) =>
-      nowMinutes >= toMinutes(open) && nowMinutes < toMinutes(close),
-  );
-}
-
-/** Formate les plages d'un jour en chaîne lisible, ex: "11:00–13:30 · 18:00–22:00" */
-function formatPeriods(periods: { open: string; close: string }[]): string {
-  return periods.map(({ open, close }) => `${open}–${close}`).join(" · ");
-}
+import {
+  DAY_KEYS,
+  getTodayKey,
+  formatPeriods,
+  isCurrentlyOpen,
+} from "@/lib/restaurant/hours";
 
 // ─── Reveal ───────────────────────────────────────────────────────────────────
 

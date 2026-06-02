@@ -14,39 +14,10 @@ import {
   gradientFade,
 } from "@/lib/animations";
 import { scrollTo } from "@/lib/scroll";
-
-// ─── Types ──────────────────────────────────────────────────────────────────
-
-const DAY_KEYS = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-] as const;
-// ─── Helpers ────────────────────────────────────────────────────────────────
-
-function getTodayHours(closedLabel: string): string {
-  const dayKey = DAY_KEYS[new Date().getDay()];
-  const day = restaurant.hours[dayKey];
-
-  if (!day) return closedLabel;
-
-  // Affiche toutes les périodes : "11:00 – 13:30 · 18:00 – 22:00"
-  return day.periods.map((p) => `${p.open} – ${p.close}`).join(" · ");
-}
-
-function getCityFromAddress(address: string): string {
-  const parts = address.split(",");
-  return parts[1]?.trim() ?? parts[0]?.trim() ?? address;
-}
-
-// ─── Component ───────────────────────────────────────────────────────────────
+import { getTodayHours, getCityFromAddress } from "@/lib/restaurant";
 
 export default function Hero() {
-  const t = useTranslations("hero"); // ← unique ajout structurel
+  const t = useTranslations("hero");
   const ref = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
